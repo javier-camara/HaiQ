@@ -26,12 +26,15 @@ dependency_dirs=("$prism_home/lib" "$repo_root/haiq-analyzer/lib")
 if [ -z "${PRISM_HOME:-}" ]; then
   dependency_dirs+=("$repo_root/haiq-analyzer/libprism")
 fi
-while IFS= read -r -d '' jar_file; do
-  case "$jar_file" in
-    */prism.jar) ;;
-    *) classpath="$classpath:$jar_file" ;;
-  esac
-done < <(find "${dependency_dirs[@]}" -maxdepth 1 -type f -name '*.jar' -print0)
+for dependency_dir in "${dependency_dirs[@]}"; do
+  [ -d "$dependency_dir" ] || continue
+  while IFS= read -r -d '' jar_file; do
+    case "$jar_file" in
+      */prism.jar) ;;
+      *) classpath="$classpath:$jar_file" ;;
+    esac
+  done < <(find "$dependency_dir" -maxdepth 1 -type f -name '*.jar' -print0)
+done
 
 find "$source_dir" -type f -name '*.java' -print0 | xargs -0 javac \
   -encoding UTF-8 \

@@ -84,7 +84,8 @@ the GitHub issue templates.
 HaiQ's original code is licensed under the [Apache License, Version 2.0](LICENSE).
 The repository also contains third-party libraries and legacy distribution
 artifacts that remain subject to their own licenses; see
-[`docs/DEPENDENCIES.md`](docs/DEPENDENCIES.md).
+[`docs/DEPENDENCIES.md`](docs/DEPENDENCIES.md) and
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 
 # Author
