@@ -38,6 +38,7 @@ results.
 
 ## Scope and licensing
 
-HaiQ is an academic research tool. The repository license is intentionally not
-assumed by this guide; contributors should confirm the project's selected
-license before redistributing code or new contributions.
+HaiQ's original code is licensed under Apache License 2.0. Contributions must
+be submitted only if you have the right to license them under those terms.
+Third-party libraries and legacy distribution artifacts retain their own
+licenses.

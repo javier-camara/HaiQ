@@ -79,6 +79,13 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, testing, and
 pull-request guidance. Bug reports and feature requests can be opened through
 the GitHub issue templates.
 
+## License
+
+HaiQ's original code is licensed under the [Apache License, Version 2.0](LICENSE).
+The repository also contains third-party libraries and legacy distribution
+artifacts that remain subject to their own licenses; see
+[`docs/DEPENDENCIES.md`](docs/DEPENDENCIES.md).
+
 
 # Author
 
