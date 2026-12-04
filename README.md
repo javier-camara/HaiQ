@@ -76,7 +76,7 @@ but its legacy strategy-export interface is disabled by HaiQ for compatibility.
 Maven is also supported for dependency-managed compilation:
 
 ```bash
-mvn -Dprism.home=/path/to/prism-distribution compile
+mvn -Dprism.home=/path/to/prism-distribution -DskipTests compile
 ```
 
 Alloy 4.2 remains an explicitly referenced standalone JAR because that legacy
