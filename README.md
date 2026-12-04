@@ -92,6 +92,16 @@ runtime:
 PRISM_HOME=/path/to/prism-distribution mvn test
 ```
 
+After compiling, use the maintained launchers from the repository root:
+
+```bash
+scripts/haiq.sh -model[examples/clientserver/clientserver.haiq] -properties[0]
+```
+
+On Windows, use `scripts\haiq.cmd` or `scripts\haiq.ps1`. Set `PRISM_HOME`
+to a platform- and architecture-matched PRISM distribution when using a
+modern runtime.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, testing, and
