@@ -85,7 +85,8 @@ public class PrismConnector {
 		}
 		m_prism = new Prism(m_log);
 		m_propertiesToCheck = new ArrayList<Property>();
-		m_prism.setGenStrat(true);
+		if (!requiresPrism411Workaround())
+			m_prism.setGenStrat(true);
 	
 		
 
@@ -151,8 +152,8 @@ public class PrismConnector {
 	public static void setGenerateStrategy(boolean enabled, String outFile){
 		try {
 			if (enabled) {
-				m_prism.setGenStrat(true);
 				if (!requiresPrism411Workaround()) {
+					m_prism.setGenStrat(true);
 					m_prism.setExportAdv(Prism.EXPORT_ADV_MDP);
 					m_prism.setExportAdvFilename(outFile);
 				}
