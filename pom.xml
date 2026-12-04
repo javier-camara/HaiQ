@@ -34,13 +34,11 @@
   </profiles>
 
   <dependencies>
-    <!-- Alloy 4.2 is distributed as a standalone platform-independent JAR. -->
+    <!-- Alloy 4.2 is installed locally by scripts/bootstrap-maven.sh. -->
     <dependency>
       <groupId>org.alloytools</groupId>
       <artifactId>alloy4</artifactId>
       <version>4.2</version>
-      <scope>system</scope>
-      <systemPath>${project.basedir}/haiq-analyzer/lib/alloy4.2.jar</systemPath>
     </dependency>
 
     <!-- PRISM is supplied by the user because its native runtime is platform-specific. -->

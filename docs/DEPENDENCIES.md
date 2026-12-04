@@ -15,8 +15,9 @@ The source build uses:
   this from Maven Central when using `pom.xml`.
 - PRISM from either the legacy bundled runtime or an external `PRISM_HOME`.
 
-The Maven build keeps Alloy 4.2 and PRISM as explicit system dependencies:
-Alloy 4.2 is distributed as a standalone legacy JAR, while PRISM must be
+The Maven build uses a normal dependency for Alloy 4.2 after running
+`scripts/bootstrap-maven.sh`. Alloy 4.2 is distributed as a standalone legacy
+JAR and is not published to Maven Central. PRISM remains a system dependency
 paired with its platform-specific native runtime.
 
 `scripts/build.sh` selects exactly one PRISM runtime. With no `PRISM_HOME`, it
