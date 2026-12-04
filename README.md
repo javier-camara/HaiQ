@@ -85,6 +85,13 @@ mvn -Dprism.home=/path/to/prism-distribution -DskipTests compile
 PRISM remains external because its Java API is shipped together with
 platform-specific native files.
 
+The Maven integration test is opt-in because it requires PRISM’s native
+runtime:
+
+```bash
+PRISM_HOME=/path/to/prism-distribution mvn test
+```
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, testing, and
