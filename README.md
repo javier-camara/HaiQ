@@ -12,7 +12,7 @@ It includes:
 * A language for describing structure and (stochastic) behavior of systems. 
 * A temporal logic called *Manifold Probabilistic Computation Tree Logic* (or M-PCTL) that allows checking probability and reward-based properties over sets of feasible design alternatives implicitly described by the relational constraints in a HaiQ model. 
 
-You can read more about these languages and see some examples in this [paper](http://www.javicamara.com).
+You can read more about these languages and see some examples in the [HaiQ paper](https://doi.org/10.1007/s10270-024-01226-5).
 
 # Getting Started
 
@@ -23,20 +23,16 @@ You can read more about these languages and see some examples in this [paper](ht
   bundled legacy PRISM runtime by default; modern PRISM distributions can be
   selected with `PRISM_HOME`.
 
-## Installation 
+## Installation
 
-### Building in Eclipse
-* Import the contents of the `haiq-analyzer` folder as a project into your Eclipse development environment. 
-* Once the project is built, export a runnable jar file called `haiq.jar` into the `dist-bin/lib` directory.
-* Edit the startup script `haiq` in the `dist-bin` directory, setting the value of the `HAIQ_DIR` variable to point to your `dist-bin` directory.
-* It is also advisable to add the `dist-bin` directory to your path environment variable.
+Download the source archive from the [latest release](https://github.com/javier-camara/HaiQ/releases)
+and follow the platform-specific instructions in
+[docs/PLATFORM_SUPPORT.md](docs/PLATFORM_SUPPORT.md). Windows users should
+start with [docs/WINDOWS.md](docs/WINDOWS.md).
 
-### Pre-built MacOS binaries
-
-Alternatively, you can download and install a pre-built binary version, which can be downloaded from [here](https://javier-camara.github.io/).
-* Unzip the contents of the file in a folder of your choice.
-* Edit the startup script `haiq` in the `dist-bin` directory, setting the value of the `HAIQ_DIR` variable to point to your `dist-bin` directory.
-* It is also advisable to add the `dist-bin` directory to your path environment variable.
+HaiQ is currently distributed as source code plus an external PRISM runtime.
+The maintained launchers are `scripts/haiq.sh` for POSIX systems and
+`scripts/haiq.ps1` or `scripts/haiq.cmd` for Windows.
 
 ## Running the examples
 
@@ -104,6 +100,8 @@ scripts/haiq.sh -model[examples/clientserver/clientserver.haiq] -properties[0]
 On Windows, use `scripts\haiq.cmd` or `scripts\haiq.ps1`. Set `PRISM_HOME`
 to a platform- and architecture-matched PRISM distribution when using a
 modern runtime.
+
+For a clean Windows installation, see [docs/WINDOWS.md](docs/WINDOWS.md).
 
 ## Contributing
 
