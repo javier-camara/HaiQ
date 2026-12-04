@@ -6,8 +6,6 @@ package org.jcm.haiq.translate;
 import org.jcm.alloyutils.AlloySolution;
 import org.jcm.alloyutils.AlloySolution.AlloySolutionNode;
 import org.jcm.haiq.core.HQCommand;
-import org.jcm.haiq.core.HQECDistribution;
-import org.jcm.haiq.core.HQECParameter;
 import org.jcm.haiq.core.HQExpression;
 import org.jcm.haiq.core.HQFormula;
 import org.jcm.haiq.core.HQGuard;
@@ -52,14 +50,6 @@ public class PrismTranslatorMDP extends PrismTranslator {
 		for (Map.Entry<String, HQFormula> e: p.getFormulas().entrySet()){
 				res += generateFormula (e.getValue(), prefix, solId);
 		}
-
-//		for (Map.Entry<String, HQECParameter> e: p.getECParameters().entrySet()){
-//			res += generateECParameter (e.getValue(), prefix);
-//		}
-//		
-//		for (Map.Entry<String, HQECDistribution> e: p.getECDistributions().entrySet()){
-//			res += generateECDistribution (e.getValue(), prefix);
-//		}
 
 		res += "module " + solId +"_"+ prefix + "\n";
 		
@@ -390,14 +380,6 @@ public class PrismTranslatorMDP extends PrismTranslator {
 //		for (Map.Entry<String, HQLabel> e : m_bmodel.getLabels().entrySet()){
 //			res += generateLabel (e.getValue(), a);
 //		}
-		
-		for (Map.Entry<String, HQECParameter> e : m_bmodel.getECParameters().entrySet()){
-			res += generateECParameter (e.getValue(), "");
-		}
-		
-		for (Map.Entry<String, HQECDistribution> e: m_bmodel.getECDistributions().entrySet()){
-			res += generateECDistribution (e.getValue(), "");
-		}
 		
 		return res;
 	}

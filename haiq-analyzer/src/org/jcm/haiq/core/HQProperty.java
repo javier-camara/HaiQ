@@ -349,31 +349,6 @@ public class HQProperty {
 		return result;
 	}
 	
-	public String getECAnnotation(){
-		String result="//";
-		String maxminQStr="";
-		
-		if (m_type==PropertyType.PROPERTY_BOOLEAN){
-			result+="constraint, ";
-			if (m_relType==QuantifierRelationType.LEQ||m_relType==QuantifierRelationType.LESS){
-				maxminQStr="max";
-			} else {
-				maxminQStr="min";
-			}
-			result+= maxminQStr + ", " + m_bound;
-		}		
-		if (m_type==PropertyType.PROPERTY_QUANTITATIVE){
-			result+="objective, ";
-			if (isMaximizationProperty(m_qtype))
-				maxminQStr="max";
-			if (isMinimizationProperty(m_qtype))
-				maxminQStr="min";
-			result+= maxminQStr;
-		}
-		return result;
-	}
-	
-	
 	/**
 	 * @return the m_qtype
 	 */

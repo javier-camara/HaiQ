@@ -4,7 +4,6 @@ package org.jcm.prismutils;
 import prism.Prism;
 import prism.PrismException;
 import prism.PrismFileLog;
-import prism.PrismSettings;
 import prism.Result;
 import prism.UndefinedConstants;
 
@@ -49,6 +48,10 @@ public class PrismConnector {
 	public static String m_constSwitch;
 	public static boolean m_debug=false;
 	private static String m_tmp_path;
+	private static boolean requiresPrism411Workaround() {
+		String version = Prism.getVersion();
+		return version != null && version.startsWith("4.11");
+	}
 	
 
 	/**
@@ -75,10 +78,15 @@ public class PrismConnector {
 		m_mode = mode;
 		m_engine = engine;
 		m_tmp_path = tmp_path;
-		m_log = new PrismFileLog(m_tmp_path+"/log.txt");
+		try {
+			m_log = PrismFileLog.create(m_tmp_path+"/log.txt");
+		} catch (PrismException error) {
+			throw new IllegalStateException("Unable to create PRISM log", error);
+		}
 		m_prism = new Prism(m_log);
 		m_propertiesToCheck = new ArrayList<Property>();
-		m_prism.setGenStrat(true);
+		if (!requiresPrism411Workaround())
+			m_prism.setGenStrat(true);
 	
 		
 
@@ -88,7 +96,8 @@ public class PrismConnector {
 			m_prism.initialise();
 			switch(engine){
 			case EXPLICIT:
-				m_prism.setEngine(Prism.EXPLICIT); 
+				// Explicit is PRISM's default engine. PRISM 4.11 aborts on
+				// setEngine(EXPLICIT) after initialise() on some native builds.
 				break;
 			case HYBRID:
 				m_prism.setEngine(Prism.HYBRID);
@@ -101,12 +110,14 @@ public class PrismConnector {
 			System.exit(1);
 		}
 		
-		try{ // Set strategy export mode
-			m_prism.setExportAdv(Prism.EXPORT_ADV_MDP);
-			if (m_mode==PrismConnectorMode.SMG)
-				m_prism.setExportAdv(Prism.EXPORT_PLAIN);
-		} catch (PrismException e){
-			System.out.println("Could not change strategy export mode to MDP");
+		if (!requiresPrism411Workaround()) {
+			try{ // Set strategy export mode
+				m_prism.setExportAdv(Prism.EXPORT_ADV_MDP);
+				if (m_mode==PrismConnectorMode.SMG)
+					m_prism.setExportAdv(Prism.EXPORT_PLAIN);
+			} catch (PrismException e){
+				System.out.println("Could not change strategy export mode to MDP");
+			}
 		}
 	}
 		
@@ -120,19 +131,18 @@ public class PrismConnector {
 	
 	
 	/**
-	 * Enables/Disables model checking under strategy mode (only when in SMG mode)
-	 * @param enabled
+	 * Kept for source compatibility with older HaiQ integrations.
+	 *
+	 * PRISM 4.11 no longer exposes the old model-check-under-strategy setting.
+	 * HaiQ does not call this method, and strategy generation/export remains
+	 * supported through {@link #setGenerateStrategy(boolean, String)}.
+	 *
+	 * @param enabled ignored by current PRISM versions
+	 * @deprecated the underlying PRISM setting was removed
 	 */
+	@Deprecated
 	public static void setModelCheckUnderStrategy(boolean enabled){
-		try {
-			m_prism.getSettings().set(PrismSettings.PRISM_IMPLEMENT_STRATEGY, enabled);
-		} catch (PrismException error) {
-			error.printStackTrace();
-		}
-		if (m_prism.getSettings().getBoolean(PrismSettings.PRISM_IMPLEMENT_STRATEGY) && m_prism.getStrategy() == null){ 
-				System.out.println("Warning: no strategy in memory.");
-		}
-
+		// No equivalent setting exists in the supported PRISM API.
 	}
 
 	/**
@@ -141,9 +151,13 @@ public class PrismConnector {
 	 */
 	public static void setGenerateStrategy(boolean enabled, String outFile){
 		try {
-//			m_prism.getSettings().set(PrismSettings.PRISM_GENERATE_STRATEGY, enabled);
-			m_prism.getSettings().set(PrismSettings.PRISM_EXPORT_ADV, "MDP");
-			m_prism.getSettings().set(PrismSettings.PRISM_EXPORT_ADV_FILENAME, outFile);
+			if (enabled) {
+				if (!requiresPrism411Workaround()) {
+					m_prism.setGenStrat(true);
+					m_prism.setExportAdv(Prism.EXPORT_ADV_MDP);
+					m_prism.setExportAdvFilename(outFile);
+				}
+			}
 		} catch (PrismException error) {
 			error.printStackTrace();
 		}
@@ -439,4 +453,3 @@ public class PrismConnector {
 	
 	
 }
-

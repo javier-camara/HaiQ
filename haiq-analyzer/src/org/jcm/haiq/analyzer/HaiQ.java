@@ -3,12 +3,12 @@ package org.jcm.haiq.analyzer;
 import org.jcm.haiq.parse.ParserMark1;
 import org.jcm.haiq.solve.HQSolverIterative;
 import org.jcm.haiq.solve.HQSolverCombined;
-import org.jcm.haiq.solve.HQSolverEvoChecker;
 import org.jcm.haiq.solve.HQSolver;
 import org.jcm.haiq.solve.ScoreBoard;
 import org.jcm.voyagerserver.VoyagerServer;
 
 import java.text.DecimalFormat;
+import java.io.File;
 import java.util.LinkedList;
 import java.util.Map;
 import java.util.Objects;
@@ -21,7 +21,7 @@ import java.util.ArrayList;
 
 public class HaiQ {
 
-	public static enum modes {MODE_ITERATIVE, MODE_COMBINED, MODE_EVOCHECKER};
+	public static enum modes {MODE_ITERATIVE, MODE_COMBINED};
 	
 	private static String VERSION_STR = "HaiQ Relational Probabilistic Model Analyzer v0.2a";
 	private static LinkedList<String> m_properties = new LinkedList<String>();
@@ -56,6 +56,40 @@ public class HaiQ {
 	private static String m_mapdata_output;
 	private static String m_consts_string;
 	private static String m_tmp_path;
+
+	private static void fail(String message) {
+		System.err.println("error: " + message);
+		System.err.println("Use -h for usage information.");
+		System.exit(2);
+	}
+
+	private static void validateModelFile(String modelFile) {
+		File model = new File(modelFile);
+		if (!model.isFile() || !model.canRead())
+			fail("model file does not exist or is not readable: " + modelFile);
+	}
+
+	private static void prepareTemporaryDirectory() {
+		if (m_tmp_path == null || m_tmp_path.trim().isEmpty())
+			m_tmp_path = new File(System.getProperty("java.io.tmpdir"), "haiq").getAbsolutePath();
+
+		File temporaryDirectory = new File(m_tmp_path);
+		if ((!temporaryDirectory.exists() && !temporaryDirectory.mkdirs())
+				|| !temporaryDirectory.isDirectory() || !temporaryDirectory.canWrite())
+			fail("temporary directory is not writable: " + m_tmp_path);
+	}
+
+	private static void validatePropertyIndexes(ParserMark1 parser) {
+		for (String propertyIndex : m_properties) {
+			try {
+				int index = Integer.parseInt(propertyIndex);
+				if (index < 0 || index >= parser.getProperties().size())
+					fail("property index is out of range: " + propertyIndex);
+			} catch (NumberFormatException e) {
+				fail("property index is not an integer: " + propertyIndex);
+			}
+		}
+	}
 	
 	
 	
@@ -136,11 +170,13 @@ public class HaiQ {
 				String modeStr=paramStr.split("\\[")[1].replace("]", "");
 				if (Objects.equals(modeStr,"combined"))
 					m_mode = modes.MODE_COMBINED;
-				if (Objects.equals(modeStr,"evochecker"))
-					m_mode = modes.MODE_EVOCHECKER;
+				else if (!Objects.equals(modeStr, "iterative"))
+					fail("unsupported analysis mode: " + modeStr);
 			}
 			if (paramStr.startsWith("-engine[")){
 				m_engine=paramStr.split("\\[")[1].replace("]", "");
+				if (!Objects.equals(m_engine, "explicit") && !Objects.equals(m_engine, "hybrid"))
+					fail("unsupported model-checking engine: " + m_engine);
 			}
 			if (paramStr.startsWith("-exportMapData[")){
 				m_exportmapdata=true;
@@ -207,7 +243,7 @@ public class HaiQ {
 					+          "-exportPolicies[<path>] .................... Exports all policies to files in <path>.\n"
 					+          "-exportPoliciesBRASS[<path>,<start>]........ Exports all policies to files in <path> (BRASS format).\n"
 					+          "-engine[explicit | hybrid] ................. Sets the engine used for probabilistic model checking.\n"
-					+          "-mode[iterative | combined | evochecker ] .. Sets the analysis mode for probabilistic model checking.\n"
+					+          "-mode[iterative | combined ] ............... Sets the analysis mode for probabilistic model checking.\n"
 					+          "-skipModelChecking .................... Does not carry out model checking (e.g., only used for generating structures).\n"
 					+          "-runVoyagerServer ..................... Runs a Voyager compatible HTTP server for trade-off analysis\n"
 					
@@ -241,6 +277,8 @@ public class HaiQ {
 		// Process params
 		processParameters(args);
 		String modelFile = m_model;
+		validateModelFile(modelFile);
+		prepareTemporaryDirectory();
 		System.out.println("Model input: "+ modelFile);
 		// Create parser and load model file
 		ParserMark1 p = new ParserMark1();
@@ -249,6 +287,7 @@ public class HaiQ {
 		p.loadSource(modelFile);		
 		// Parse file and generate alloy output to temp file
 		p.parse();
+		validatePropertyIndexes(p);
 		p.saveAlloyToFile(m_tmp_path+"/temp.als");		
 		
 		// Generate behavioral models for S-Set 
@@ -262,10 +301,6 @@ public class HaiQ {
 		if (Objects.equals(m_mode, modes.MODE_COMBINED)) {
 			hqs = (HQSolverCombined) new HQSolverCombined(m_tmp_path, m_engine);
 		} 
-		if (Objects.equals(m_mode, modes.MODE_EVOCHECKER)) {
-			hqs = (HQSolverEvoChecker) new HQSolverEvoChecker(m_tmp_path);
-		} 
-		
 		if (m_set_max_configs)
 			hqs.setMaxConfigs(m_max_configs);
 		if (m_export_models)

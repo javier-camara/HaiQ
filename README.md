@@ -18,9 +18,10 @@ You can read more about these languages and see some examples in this [paper](ht
 
 ## Prerequisites
 
-- Eclipse development environment.
-- JDK 1.8.
-- MacOS.
+- JDK 8 or later.
+- Alloy 4.2 and a PRISM distribution. The reproducible source build uses the
+  bundled legacy PRISM runtime by default; modern PRISM distributions can be
+  selected with `PRISM_HOME`.
 
 ## Installation 
 
@@ -53,8 +54,72 @@ haiq -model[clientserver.haiq] -properties[0]
 
 The command above run from the client-server example folder will analyze the first M-PCTL property defined in the haiq model file (assuming that the haiq binary folder is in your path environment variable).
 
+## Reproducible source build
+
+Compile the Java sources with:
+
+```bash
+scripts/build.sh
+```
+
+To compile and run the client-server regression test with an official PRISM
+distribution:
+
+```bash
+PRISM_HOME=/path/to/prism-4.11-mac64-arm scripts/smoke-test.sh
+```
+
+The smoke test checks that two configurations are generated and that the
+`rangeP` result is `[0.6,0.6]`. PRISM 4.11 runs model checking successfully,
+but its legacy strategy-export interface is disabled by HaiQ for compatibility.
+
+Maven is also supported for dependency-managed compilation. Because Alloy 4.2
+is distributed as a standalone JAR and is not published to Maven Central,
+bootstrap it into the local Maven repository first:
+
+```bash
+scripts/bootstrap-maven.sh
+mvn -Dprism.home=/path/to/prism-distribution -DskipTests compile
+```
+
+PRISM remains external because its Java API is shipped together with
+platform-specific native files.
+
+See [docs/PLATFORM_SUPPORT.md](docs/PLATFORM_SUPPORT.md) for the supported
+operating-system and CPU combinations and the current CI coverage.
+
+The Maven integration test is opt-in because it requires PRISM’s native
+runtime:
+
+```bash
+PRISM_HOME=/path/to/prism-distribution mvn test
+```
+
+After compiling, use the maintained launchers from the repository root:
+
+```bash
+scripts/haiq.sh -model[examples/clientserver/clientserver.haiq] -properties[0]
+```
+
+On Windows, use `scripts\haiq.cmd` or `scripts\haiq.ps1`. Set `PRISM_HOME`
+to a platform- and architecture-matched PRISM distribution when using a
+modern runtime.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, testing, and
+pull-request guidance. Bug reports and feature requests can be opened through
+the GitHub issue templates.
+
+## License
+
+HaiQ's original code is licensed under the [Apache License, Version 2.0](LICENSE).
+The repository also contains third-party libraries and legacy distribution
+artifacts that remain subject to their own licenses; see
+[`docs/DEPENDENCIES.md`](docs/DEPENDENCIES.md) and
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
 
 # Author
 
 * **Javier Camara** - *ITIS Software, Universidad de Málaga* - [homepage](https://javier-camara.github.io/)
-

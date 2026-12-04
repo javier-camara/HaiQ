@@ -271,41 +271,6 @@ public class ParserMark1 {
 		return l;
 	}
 	
-	String getIdECParameterFromString(String s){
-		String[] e = s.replaceAll("evolve ", "").trim().split(" ");
-		String [] e1 = e[1].split("\\[");
-		String id = e1[0].trim();
-		return id;
-	}
-
-	HQECParameter parseECParameter(String s){
-		String[] e = s.replaceAll("evolve const ", "").trim().split("\\[");
-		System.out.println(Arrays.toString(e));
-		String [] range = e[1].replaceAll(";", "").replaceAll("\\]", "").replaceAll("\\.\\.", " ").split(" ");
-		String[] tk = e[0].split(" ");
-		
-		String type = tk[0].trim();
-		String id = tk[1].trim();
-		String min = range[0].trim();
-		String max = range[1].trim();	
-		HQECParameter p = new HQECParameter(id, type,min,max);
-		return p;
-	}
-	
-	String getIdECDistributionFromString(String s){
-		String[] e = s.replaceAll("evolve ", "").replaceAll("distribution","").split("\\[");
-		String id = e[0].trim();
-		return id;
-	}
-	
-	HQECDistribution parseECDistribution(String s){
-		String[] e = s.replaceAll("evolve ", "").replaceAll("distribution","").trim().replaceAll("\\.\\."," ").split("\\[");
-		String id = e[0].trim();
-		int n_elems = Integer.valueOf(e[1].split("\\]")[0]);
-		HQECDistribution d = new HQECDistribution(id, n_elems);
-		return d;
-	}
-	
 	/**
 	 * Parses a .hq file into an HQModel object (m_bmodel)
 	 */
@@ -426,16 +391,6 @@ public class ParserMark1 {
 				}
 			else if (line.startsWith("label ")){ // Label definition
 				m_bmodel.addLabel(parseLabel(line));
-			} else if (isECEvolvableParameter(line)){
-				if (m_debug) System.out.println("\t EvoChecker Evolvable parameter declaration >>> " + line );
-				HQECParameter p = parseECParameter(line);
-				m_bmodel.addECParameter(getIdECParameterFromString(line), p);
-				if (m_debug) System.out.println("\t Added EvoChecker evolvable parameter " + p.toString() + " to model.");
-			} else if (isECEvolvableDistribution(line)){
-				if (m_debug) System.out.println("\t EvoChecker Evolvable distribution declaration >>> " + line);
-				HQECDistribution d = parseECDistribution(line);
-				m_bmodel.addECDistribution(getIdECDistributionFromString(line),d);
-				if (m_debug) System.out.println("\t Added EvoChecker evolvable distribution " + d.toString() + " to model.");
 			} else if (line.startsWith("property ")){ // Property definition
 				String prop_literal ="";
 				String declaration_body = String.join(" ",  Arrays.copyOfRange(line_chunks, 1, line_chunks.length));
@@ -529,32 +484,6 @@ public class ParserMark1 {
 		m_n_prism_lines = m_n_total_lines - m_n_alloy_lines;		
 	}
 	
-	
-	/**
-	 * Determines if a String contains an evochecker evolvable parameter declaration
-	 * @param s
-	 * @return
-	 */
-	public boolean isECEvolvableParameter(String s){
-		String tk[] = s.split(" ");
-		if (Objects.equals(tk[0],"evolve") && Objects.equals(tk[1], "const")){
-			return (Objects.equals(tk[2],"double") 
-					|| Objects.equals(tk[2],"int"));
-		}
-		return false;
-	}
-
-	/**
-	 * Determines if a String contains an evochecker evolvable probability distribution declaration
-	 * @param s
-	 * @return
-	 */
-	public boolean isECEvolvableDistribution(String s){
-		if (Objects.equals(s.split(" ")[0],"evolve")){
-			return (Objects.equals(s.split(" ")[1],"distribution"));
-		}
-		return false;
-	}
 	
 	/**
 	 * Determines if a String contains a formula declaration
@@ -924,21 +853,6 @@ public class ParserMark1 {
 				m_bmodel.addEnum(enum_object);
 				if (m_debug) System.out.println("\t Added enum " + enum_object.toString() + " to process \'"+ id +"'.");	
 				
-			}
-			
-			if (isECEvolvableParameter(line)){
-				if (m_debug) System.out.println("\t EvoChecker Evolvable parameter declaration >>> " + line );
-				HQECParameter mp = parseECParameter(line);
-				p.addECParameter(mp);
-				if (m_debug) System.out.println("\t Added EvoChecker evolvable parameter " + mp.toString() + " to process \'"+ id +"'.");
-
-			}
-			
-			if (isECEvolvableDistribution(line)){
-				if (m_debug) System.out.println("\t EvoChecker Evolvable distribution declaration >>> " + line);
-				HQECDistribution d = parseECDistribution(line);
-				p.addECDistribution(d);
-				if (m_debug) System.out.println("\t Added EvoChecker evolvable distribution " + d.toString() + " to process \'"+ id +"'.");
 			}
 			
 			if (isVariableDeclaration(line)){ // If we are declaring a variable

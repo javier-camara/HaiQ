@@ -18,7 +18,6 @@
 	<classpathentry kind="lib" path="libprism/prism.jar"/>
 	<classpathentry kind="lib" path="libprism/ppl_java.jar"/>
 	<classpathentry kind="lib" path="lib/json-simple-1.1.1.jar"/>
-	<classpathentry kind="lib" path="lib/EvoChecker-1.1.0.jar"/>
 	<classpathentry kind="lib" path="/Users/javier/Dropbox/Documents/Work/Projects/HaiQ-project/haiq-analyzer/dist-bin/lib/haiq_lib/jung-api-2.0.1.jar"/>
 	<classpathentry kind="lib" path="/Users/javier/Dropbox/Documents/Work/Projects/HaiQ-project/haiq-analyzer/dist-bin/lib/haiq_lib/jung-algorithms-2.0.1.jar"/>
 	<classpathentry kind="lib" path="/Users/javier/Dropbox/Documents/Work/Projects/HaiQ-project/haiq-analyzer/dist-bin/lib/haiq_lib/jung-graph-impl-2.0.1.jar"/>

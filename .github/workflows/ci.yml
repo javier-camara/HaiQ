@@ -1,0 +1,77 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compile
+        run: scripts/build.sh
+      - name: Bootstrap Alloy for Maven
+        run: scripts/bootstrap-maven.sh
+      - name: Compile with Maven
+        run: mvn --batch-mode test
+      - name: CLI help smoke test
+        run: java -cp "build/classes:haiq-analyzer/lib/*:haiq-analyzer/libprism/prism.jar" org.jcm.haiq.analyzer.HaiQ -h
+
+  maven-platforms:
+    name: Maven on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-13, macos-14, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Bootstrap Alloy for Maven
+        run: mvn --batch-mode install:install-file -Dfile=haiq-analyzer/lib/alloy4.2.jar -DgroupId=org.alloytools -DartifactId=alloy4 -Dversion=4.2 -Dpackaging=jar -DgeneratePom=true
+      - name: Run Maven tests
+        run: mvn --batch-mode test
+
+  prism-smoke:
+    name: PRISM smoke test on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            prism-asset: prism-4.11-linux64-x86.tar.gz
+            prism-dir: prism-4.11-linux64-x86
+          - os: macos-13
+            prism-asset: prism-4.11-mac64-x86.tar.gz
+            prism-dir: prism-4.11-mac64-x86
+          - os: macos-14
+            prism-asset: prism-4.11-mac64-arm.tar.gz
+            prism-dir: prism-4.11-mac64-arm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Download PRISM 4.11
+        shell: bash
+        run: |
+          curl --fail --location --silent --show-error \
+            "https://github.com/prismmodelchecker/prism/releases/download/v4.11/${{ matrix.prism-asset }}" \
+            --output prism.tar.gz
+          tar --extract --gzip --file prism.tar.gz
+      - name: Run native smoke test
+        shell: bash
+        env:
+          PRISM_HOME: ${{ github.workspace }}/${{ matrix.prism-dir }}
+        run: scripts/smoke-test.sh
