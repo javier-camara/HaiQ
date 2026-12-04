@@ -6,6 +6,13 @@ on:
   workflow_dispatch:
 
 jobs:
+  dependency-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Review dependency changes
+        uses: actions/dependency-review-action@v4
+
   compile:
     runs-on: ubuntu-latest
     steps:
