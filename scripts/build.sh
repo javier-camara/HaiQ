@@ -22,13 +22,16 @@ mkdir -p "$build_dir"
 # By default, compile against the legacy PRISM API bundled with HaiQ. Set
 # PRISM_HOME to an official PRISM distribution to compile against that API.
 classpath="$prism_jar"
+dependency_dirs=("$prism_home/lib" "$repo_root/haiq-analyzer/lib")
+if [ -z "${PRISM_HOME:-}" ]; then
+  dependency_dirs+=("$repo_root/haiq-analyzer/libprism")
+fi
 while IFS= read -r -d '' jar_file; do
   case "$jar_file" in
     */prism.jar) ;;
     *) classpath="$classpath:$jar_file" ;;
   esac
-done < <(find "$prism_home/lib" "$repo_root/haiq-analyzer/lib" "$repo_root/haiq-analyzer/libprism" \
-  -maxdepth 1 -type f -name '*.jar' -print0)
+done < <(find "${dependency_dirs[@]}" -maxdepth 1 -type f -name '*.jar' -print0)
 
 find "$source_dir" -type f -name '*.java' -print0 | xargs -0 javac \
   -encoding UTF-8 \
