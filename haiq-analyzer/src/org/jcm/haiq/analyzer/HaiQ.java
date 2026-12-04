@@ -23,7 +23,7 @@ public class HaiQ {
 
 	public static enum modes {MODE_ITERATIVE, MODE_COMBINED};
 	
-	private static String VERSION_STR = "HaiQ Relational Probabilistic Model Analyzer v0.2a";
+	private static String VERSION_STR = "HaiQ Relational Probabilistic Model Analyzer v0.3.0";
 	private static LinkedList<String> m_properties = new LinkedList<String>();
 	private static String m_model;
 	private static String m_engine="hybrid";

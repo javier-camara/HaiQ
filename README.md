@@ -12,7 +12,7 @@ It includes:
 * A language for describing structure and (stochastic) behavior of systems. 
 * A temporal logic called *Manifold Probabilistic Computation Tree Logic* (or M-PCTL) that allows checking probability and reward-based properties over sets of feasible design alternatives implicitly described by the relational constraints in a HaiQ model. 
 
-You can read more about these languages and see some examples in this [paper](http://www.javicamara.com).
+You can read more about these languages and see some examples in the [HaiQ paper](https://doi.org/10.1007/s10270-024-01226-5).
 
 # Getting Started
 
@@ -104,6 +104,8 @@ scripts/haiq.sh -model[examples/clientserver/clientserver.haiq] -properties[0]
 On Windows, use `scripts\haiq.cmd` or `scripts\haiq.ps1`. Set `PRISM_HOME`
 to a platform- and architecture-matched PRISM distribution when using a
 modern runtime.
+
+For a clean Windows installation, see [docs/WINDOWS.md](docs/WINDOWS.md).
 
 ## Contributing
 
