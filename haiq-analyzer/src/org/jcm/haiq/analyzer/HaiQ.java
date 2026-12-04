@@ -3,7 +3,6 @@ package org.jcm.haiq.analyzer;
 import org.jcm.haiq.parse.ParserMark1;
 import org.jcm.haiq.solve.HQSolverIterative;
 import org.jcm.haiq.solve.HQSolverCombined;
-import org.jcm.haiq.solve.HQSolverEvoChecker;
 import org.jcm.haiq.solve.HQSolver;
 import org.jcm.haiq.solve.ScoreBoard;
 import org.jcm.voyagerserver.VoyagerServer;
@@ -21,7 +20,7 @@ import java.util.ArrayList;
 
 public class HaiQ {
 
-	public static enum modes {MODE_ITERATIVE, MODE_COMBINED, MODE_EVOCHECKER};
+	public static enum modes {MODE_ITERATIVE, MODE_COMBINED};
 	
 	private static String VERSION_STR = "HaiQ Relational Probabilistic Model Analyzer v0.2a";
 	private static LinkedList<String> m_properties = new LinkedList<String>();
@@ -136,8 +135,6 @@ public class HaiQ {
 				String modeStr=paramStr.split("\\[")[1].replace("]", "");
 				if (Objects.equals(modeStr,"combined"))
 					m_mode = modes.MODE_COMBINED;
-				if (Objects.equals(modeStr,"evochecker"))
-					m_mode = modes.MODE_EVOCHECKER;
 			}
 			if (paramStr.startsWith("-engine[")){
 				m_engine=paramStr.split("\\[")[1].replace("]", "");
@@ -207,7 +204,7 @@ public class HaiQ {
 					+          "-exportPolicies[<path>] .................... Exports all policies to files in <path>.\n"
 					+          "-exportPoliciesBRASS[<path>,<start>]........ Exports all policies to files in <path> (BRASS format).\n"
 					+          "-engine[explicit | hybrid] ................. Sets the engine used for probabilistic model checking.\n"
-					+          "-mode[iterative | combined | evochecker ] .. Sets the analysis mode for probabilistic model checking.\n"
+					+          "-mode[iterative | combined ] ............... Sets the analysis mode for probabilistic model checking.\n"
 					+          "-skipModelChecking .................... Does not carry out model checking (e.g., only used for generating structures).\n"
 					+          "-runVoyagerServer ..................... Runs a Voyager compatible HTTP server for trade-off analysis\n"
 					
@@ -262,10 +259,6 @@ public class HaiQ {
 		if (Objects.equals(m_mode, modes.MODE_COMBINED)) {
 			hqs = (HQSolverCombined) new HQSolverCombined(m_tmp_path, m_engine);
 		} 
-		if (Objects.equals(m_mode, modes.MODE_EVOCHECKER)) {
-			hqs = (HQSolverEvoChecker) new HQSolverEvoChecker(m_tmp_path);
-		} 
-		
 		if (m_set_max_configs)
 			hqs.setMaxConfigs(m_max_configs);
 		if (m_export_models)

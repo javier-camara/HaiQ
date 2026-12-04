@@ -11,7 +11,6 @@ The source build uses:
 - Alloy 4.2 (`haiq-analyzer/lib/alloy4.2.jar`) for relational synthesis.
 - JUNG 2.x and its graph dependencies for feature extraction.
 - JSON Simple for configuration and policy serialization.
-- EvoChecker 1.1.0 for the optional EvoChecker analysis mode.
 - PRISM from either the legacy bundled runtime or an external `PRISM_HOME`.
 
 `scripts/build.sh` selects exactly one PRISM runtime. With no `PRISM_HOME`, it
@@ -22,7 +21,7 @@ PRISM jars.
 ## Retained legacy distribution files
 
 The `haiq-analyzer/dist-bin` tree contains the original pre-built package,
-including PRISM 4.5, EvoChecker packaging, source jars, and platform-specific
+including PRISM 4.5, historical source jars, and platform-specific
 native libraries. These files are retained for historical reproducibility and
 are not used by the modern source build.
 

@@ -1,7 +1,6 @@
 package org.jcm.haiq.translate;
 
 import org.jcm.haiq.core.*;
-import org.jcm.haiq.core.HQECParameter.ECParameterType;
 import org.jcm.haiq.core.HQLabel.QuantifierType;
 import org.jcm.haiq.core.HQModel.ModelType;
 import org.jcm.alloyutils.AlloySolution.AlloySolutionNode;
@@ -349,26 +348,6 @@ public class PrismTranslator {
 		return "formula "+ ext_prefix + f.getId() + " = " + f.getExpression().getPrefixedLiteral(getProcessObject(prefix), prefix, "", "", m_bmodel) + ";\n";
 	}
 	
-	public String generateECParameter(HQECParameter p, String prefix){
-		String ext_prefix =prefix+"_";
-		if (Objects.equals(prefix, "")){
-			ext_prefix="";
-		}
-		String typeStr = "int";
-		if (p.getType()==ECParameterType.DOUBLE) typeStr = "double";
-		return "evolve "+typeStr+" "+ext_prefix+p.getId()+"["+p.getMin()+".."+p.getMax()+"];\n";
-	}
-	
-	public String generateECDistribution(HQECDistribution d, String prefix){
-		String ext_prefix=prefix+"_";
-		if (Objects.equals(prefix, "")){
-			ext_prefix="";
-		}
-		String res = "evolve distribution "+ext_prefix+d.getId();
-			res += " ["+d.size()+"]";
-		return res+";\n";
-	}
-	
 	public String generateProcess(HQProcess p){
 		return generateProcess(p, "");
 	}
@@ -380,14 +359,6 @@ public class PrismTranslator {
 		for (Map.Entry<String, HQFormula> e: p.getFormulas().entrySet()){
 			this.m_formulas_generated++;
 			res += generateFormula (e.getValue(), prefix);
-		}
-
-		for (Map.Entry<String, HQECParameter> e: p.getECParameters().entrySet()){
-			res += generateECParameter (e.getValue(), prefix);
-		}
-		
-		for (Map.Entry<String, HQECDistribution> e: p.getECDistributions().entrySet()){
-			res += generateECDistribution (e.getValue(), prefix);
 		}
 
 		res += "module " + prefix + "\n";
@@ -574,14 +545,6 @@ public class PrismTranslator {
 		
 		for (Map.Entry<String, HQLabel> e : m_bmodel.getLabels().entrySet()){
 			res += generateLabel (e.getValue());
-		}
-		
-		for (Map.Entry<String, HQECParameter> e : m_bmodel.getECParameters().entrySet()){
-			res += generateECParameter (e.getValue(), "");
-		}
-		
-		for (Map.Entry<String, HQECDistribution> e: m_bmodel.getECDistributions().entrySet()){
-			res += generateECDistribution (e.getValue(), "");
 		}
 		
 		return res;

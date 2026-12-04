@@ -15,7 +15,6 @@ include the corresponding license and notice files.
 | Component | Version in repository | Usage | License / status | Upstream |
 | --- | --- | --- | --- | --- |
 | Alloy Analyzer | 4.2 | Alloy model parsing and solving | MIT; the bundled JAR's `README.TXT` identifies the Alloy Analyzer as MIT-licensed and notes additional third-party components | [AlloyTools](https://github.com/AlloyTools/org.alloytools.alloy) |
-| EvoChecker | 1.1.0 | Evolutionary model synthesis integration | GPL-2.0; the upstream repository identifies the project as GPL-2.0 | [gerasimou/EvoChecker](https://github.com/gerasimou/EvoChecker) |
 | PRISM | External runtime; tested with 4.11 | Probabilistic model checking | GPL-2.0; supplied separately through `PRISM_HOME` for the modern build | [PRISM download and license](https://www.prismmodelchecker.org/download/), [PRISM source](https://github.com/prismmodelchecker/prism) |
 | JUNG | 2.0.1 | Graph construction and graph algorithms | BSD-style license; the JUNG source distribution identifies the project as BSD-licensed | [JUNG](https://sourceforge.net/projects/jung/) |
 | JSON.simple | 1.1.1 | JSON serialization | Apache-2.0; confirmed by the JAR's embedded Maven POM and manifest | [JSON.simple](https://github.com/fangyidong/json-simple) |
@@ -37,7 +36,6 @@ contain additional PRISM-era libraries and native components, including:
 
 - PRISM and its bundled Colt, EPS Graphics, JAS, JFreeChart, JCommon,
   jhoafparser, Nailgun, lp_solve, PPL, and logging components.
-- The legacy `EvoChecker.jar` wrapper and its embedded dependencies.
 - Duplicate or older versions of several libraries used by the original
   Eclipse distribution.
 
@@ -56,12 +54,11 @@ native-library inventory has been reviewed.
 
 Before publishing a binary release:
 
-1. Decide whether PRISM and EvoChecker are distributed with the release or
-   installed separately by the user.
-2. If distributing them, preserve their GPL notices and license texts and
+1. Decide whether PRISM is distributed with the release or installed
+   separately by the user.
+2. If distributing it, preserve its GPL notices and license texts and
    review the resulting license obligations for the complete combination.
 3. Inventory native libraries for the target operating systems, including
    architecture-specific files.
 4. Generate the notices for the exact release contents rather than relying
    only on this repository-level inventory.
-
