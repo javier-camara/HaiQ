@@ -16,6 +16,6 @@ jobs:
       - name: Compile
         run: scripts/build.sh
       - name: Compile with Maven
-        run: mvn --batch-mode -DskipTests compile
+        run: mvn --batch-mode test
       - name: CLI help smoke test
         run: java -cp "build/classes:haiq-analyzer/lib/*:haiq-analyzer/libprism/prism.jar" org.jcm.haiq.analyzer.HaiQ -h
