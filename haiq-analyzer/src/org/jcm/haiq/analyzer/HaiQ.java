@@ -8,6 +8,7 @@ import org.jcm.haiq.solve.ScoreBoard;
 import org.jcm.voyagerserver.VoyagerServer;
 
 import java.text.DecimalFormat;
+import java.io.File;
 import java.util.LinkedList;
 import java.util.Map;
 import java.util.Objects;
@@ -55,6 +56,40 @@ public class HaiQ {
 	private static String m_mapdata_output;
 	private static String m_consts_string;
 	private static String m_tmp_path;
+
+	private static void fail(String message) {
+		System.err.println("error: " + message);
+		System.err.println("Use -h for usage information.");
+		System.exit(2);
+	}
+
+	private static void validateModelFile(String modelFile) {
+		File model = new File(modelFile);
+		if (!model.isFile() || !model.canRead())
+			fail("model file does not exist or is not readable: " + modelFile);
+	}
+
+	private static void prepareTemporaryDirectory() {
+		if (m_tmp_path == null || m_tmp_path.trim().isEmpty())
+			m_tmp_path = new File(System.getProperty("java.io.tmpdir"), "haiq").getAbsolutePath();
+
+		File temporaryDirectory = new File(m_tmp_path);
+		if ((!temporaryDirectory.exists() && !temporaryDirectory.mkdirs())
+				|| !temporaryDirectory.isDirectory() || !temporaryDirectory.canWrite())
+			fail("temporary directory is not writable: " + m_tmp_path);
+	}
+
+	private static void validatePropertyIndexes(ParserMark1 parser) {
+		for (String propertyIndex : m_properties) {
+			try {
+				int index = Integer.parseInt(propertyIndex);
+				if (index < 0 || index >= parser.getProperties().size())
+					fail("property index is out of range: " + propertyIndex);
+			} catch (NumberFormatException e) {
+				fail("property index is not an integer: " + propertyIndex);
+			}
+		}
+	}
 	
 	
 	
@@ -135,9 +170,13 @@ public class HaiQ {
 				String modeStr=paramStr.split("\\[")[1].replace("]", "");
 				if (Objects.equals(modeStr,"combined"))
 					m_mode = modes.MODE_COMBINED;
+				else if (!Objects.equals(modeStr, "iterative"))
+					fail("unsupported analysis mode: " + modeStr);
 			}
 			if (paramStr.startsWith("-engine[")){
 				m_engine=paramStr.split("\\[")[1].replace("]", "");
+				if (!Objects.equals(m_engine, "explicit") && !Objects.equals(m_engine, "hybrid"))
+					fail("unsupported model-checking engine: " + m_engine);
 			}
 			if (paramStr.startsWith("-exportMapData[")){
 				m_exportmapdata=true;
@@ -238,6 +277,8 @@ public class HaiQ {
 		// Process params
 		processParameters(args);
 		String modelFile = m_model;
+		validateModelFile(modelFile);
+		prepareTemporaryDirectory();
 		System.out.println("Model input: "+ modelFile);
 		// Create parser and load model file
 		ParserMark1 p = new ParserMark1();
@@ -246,6 +287,7 @@ public class HaiQ {
 		p.loadSource(modelFile);		
 		// Parse file and generate alloy output to temp file
 		p.parse();
+		validatePropertyIndexes(p);
 		p.saveAlloyToFile(m_tmp_path+"/temp.als");		
 		
 		// Generate behavioral models for S-Set 
