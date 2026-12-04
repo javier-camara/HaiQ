@@ -18,9 +18,10 @@ You can read more about these languages and see some examples in this [paper](ht
 
 ## Prerequisites
 
-- Eclipse development environment.
-- JDK 1.8.
-- MacOS.
+- JDK 8 or later.
+- Alloy 4.2 and a PRISM distribution. The reproducible source build uses the
+  bundled legacy PRISM runtime by default; modern PRISM distributions can be
+  selected with `PRISM_HOME`.
 
 ## Installation 
 
@@ -53,8 +54,26 @@ haiq -model[clientserver.haiq] -properties[0]
 
 The command above run from the client-server example folder will analyze the first M-PCTL property defined in the haiq model file (assuming that the haiq binary folder is in your path environment variable).
 
+## Reproducible source build
+
+Compile the Java sources with:
+
+```bash
+scripts/build.sh
+```
+
+To compile and run the client-server regression test with an official PRISM
+distribution:
+
+```bash
+PRISM_HOME=/path/to/prism-4.11-mac64-arm scripts/smoke-test.sh
+```
+
+The smoke test checks that two configurations are generated and that the
+`rangeP` result is `[0.6,0.6]`. PRISM 4.11 runs model checking successfully,
+but its legacy strategy-export interface is disabled by HaiQ for compatibility.
+
 
 # Author
 
 * **Javier Camara** - *ITIS Software, Universidad de Málaga* - [homepage](https://javier-camara.github.io/)
-
