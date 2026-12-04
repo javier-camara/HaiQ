@@ -54,7 +54,7 @@ jobs:
           - os: macos-15-intel
             prism-asset: prism-4.11-mac64-x86.tar.gz
             prism-dir: prism-4.11-mac64-x86
-          - os: macos-15
+          - os: macos-latest
             prism-asset: prism-4.11-mac64-arm.tar.gz
             prism-dir: prism-4.11-mac64-arm
     steps:

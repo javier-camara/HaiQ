@@ -12,7 +12,7 @@ The native PRISM runtime must match the host operating system and CPU:
 | Linux x86-64 | `linux64-x86` | Yes |
 | Linux Arm64 | `linux64-arm` | Manual/CI environment dependent |
 | macOS Intel | `mac64-x86` | Yes (`macos-15-intel`) |
-| macOS Apple Silicon | `mac64-arm` | Yes (`macos-15`) |
+| macOS Apple Silicon | `mac64-arm` | Yes (`macos-latest`) |
 | Windows x86-64 | `win64-x86-installer.exe` | Java/Maven CI only; native smoke test manual |
 
 Download PRISM from the [official PRISM releases](https://github.com/prismmodelchecker/prism/releases)
