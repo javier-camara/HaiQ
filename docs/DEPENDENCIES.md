@@ -9,9 +9,15 @@ distribution. They should not be treated as one interchangeable classpath.
 The source build uses:
 
 - Alloy 4.2 (`haiq-analyzer/lib/alloy4.2.jar`) for relational synthesis.
-- JUNG 2.x and its graph dependencies for feature extraction.
-- JSON Simple for configuration and policy serialization.
+- JUNG 2.0.1 and its graph dependencies for feature extraction. Maven resolves
+  these from Maven Central when using `pom.xml`.
+- JSON Simple 1.1.1 for configuration and policy serialization. Maven resolves
+  this from Maven Central when using `pom.xml`.
 - PRISM from either the legacy bundled runtime or an external `PRISM_HOME`.
+
+The Maven build keeps Alloy 4.2 and PRISM as explicit system dependencies:
+Alloy 4.2 is distributed as a standalone legacy JAR, while PRISM must be
+paired with its platform-specific native runtime.
 
 `scripts/build.sh` selects exactly one PRISM runtime. With no `PRISM_HOME`, it
 uses the legacy runtime under `haiq-analyzer/libprism`. With `PRISM_HOME`, it

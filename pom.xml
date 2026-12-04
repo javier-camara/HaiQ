@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>org.jcm</groupId>
+  <artifactId>haiq</artifactId>
+  <version>0.2.0-modernization-SNAPSHOT</version>
+  <name>HaiQ</name>
+  <description>Relational probabilistic model analyzer</description>
+  <url>https://github.com/javier-camara/HaiQ</url>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.source>8</maven.compiler.source>
+    <maven.compiler.target>8</maven.compiler.target>
+    <prism.home>${project.basedir}/haiq-analyzer/libprism</prism.home>
+  </properties>
+
+  <dependencies>
+    <!-- Alloy 4.2 is distributed as a standalone platform-independent JAR. -->
+    <dependency>
+      <groupId>org.alloytools</groupId>
+      <artifactId>alloy4</artifactId>
+      <version>4.2</version>
+      <scope>system</scope>
+      <systemPath>${project.basedir}/haiq-analyzer/lib/alloy4.2.jar</systemPath>
+    </dependency>
+
+    <!-- PRISM is supplied by the user because its native runtime is platform-specific. -->
+    <dependency>
+      <groupId>org.prismmodelchecker</groupId>
+      <artifactId>prism</artifactId>
+      <version>4.11</version>
+      <scope>system</scope>
+      <systemPath>${prism.home}/lib/prism.jar</systemPath>
+    </dependency>
+
+    <dependency>
+      <groupId>com.googlecode.json-simple</groupId>
+      <artifactId>json-simple</artifactId>
+      <version>1.1.1</version>
+    </dependency>
+    <dependency>
+      <groupId>net.sf.jung</groupId>
+      <artifactId>jung-api</artifactId>
+      <version>2.0.1</version>
+    </dependency>
+    <dependency>
+      <groupId>net.sf.jung</groupId>
+      <artifactId>jung-graph-impl</artifactId>
+      <version>2.0.1</version>
+    </dependency>
+    <dependency>
+      <groupId>net.sf.jung</groupId>
+      <artifactId>jung-algorithms</artifactId>
+      <version>2.0.1</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <sourceDirectory>${project.basedir}/haiq-analyzer/src</sourceDirectory>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+        <configuration>
+          <encoding>UTF-8</encoding>
+          <source>8</source>
+          <target>8</target>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

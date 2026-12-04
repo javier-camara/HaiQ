@@ -73,6 +73,16 @@ The smoke test checks that two configurations are generated and that the
 `rangeP` result is `[0.6,0.6]`. PRISM 4.11 runs model checking successfully,
 but its legacy strategy-export interface is disabled by HaiQ for compatibility.
 
+Maven is also supported for dependency-managed compilation:
+
+```bash
+mvn -Dprism.home=/path/to/prism-distribution compile
+```
+
+Alloy 4.2 remains an explicitly referenced standalone JAR because that legacy
+release is not published as a normal Maven dependency. PRISM remains external
+because its Java API is shipped together with platform-specific native files.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, testing, and
