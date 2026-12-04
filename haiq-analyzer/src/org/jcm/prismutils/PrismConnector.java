@@ -48,6 +48,10 @@ public class PrismConnector {
 	public static String m_constSwitch;
 	public static boolean m_debug=false;
 	private static String m_tmp_path;
+	private static boolean requiresPrism411Workaround() {
+		String version = Prism.getVersion();
+		return version != null && version.startsWith("4.11");
+	}
 	
 
 	/**
@@ -91,7 +95,8 @@ public class PrismConnector {
 			m_prism.initialise();
 			switch(engine){
 			case EXPLICIT:
-				m_prism.setEngine(Prism.EXPLICIT); 
+				// Explicit is PRISM's default engine. PRISM 4.11 aborts on
+				// setEngine(EXPLICIT) after initialise() on some native builds.
 				break;
 			case HYBRID:
 				m_prism.setEngine(Prism.HYBRID);
@@ -104,12 +109,14 @@ public class PrismConnector {
 			System.exit(1);
 		}
 		
-		try{ // Set strategy export mode
-			m_prism.setExportAdv(Prism.EXPORT_ADV_MDP);
-			if (m_mode==PrismConnectorMode.SMG)
-				m_prism.setExportAdv(Prism.EXPORT_PLAIN);
-		} catch (PrismException e){
-			System.out.println("Could not change strategy export mode to MDP");
+		if (!requiresPrism411Workaround()) {
+			try{ // Set strategy export mode
+				m_prism.setExportAdv(Prism.EXPORT_ADV_MDP);
+				if (m_mode==PrismConnectorMode.SMG)
+					m_prism.setExportAdv(Prism.EXPORT_PLAIN);
+			} catch (PrismException e){
+				System.out.println("Could not change strategy export mode to MDP");
+			}
 		}
 	}
 		
@@ -145,8 +152,10 @@ public class PrismConnector {
 		try {
 			if (enabled) {
 				m_prism.setGenStrat(true);
-				m_prism.setExportAdv(Prism.EXPORT_ADV_MDP);
-				m_prism.setExportAdvFilename(outFile);
+				if (!requiresPrism411Workaround()) {
+					m_prism.setExportAdv(Prism.EXPORT_ADV_MDP);
+					m_prism.setExportAdvFilename(outFile);
+				}
 			}
 		} catch (PrismException error) {
 			error.printStackTrace();

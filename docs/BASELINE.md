@@ -41,8 +41,11 @@ HaiQ also compiles against PRISM 4.11 after a small compatibility update in
 PRISM_HOME=/path/to/prism-4.11-mac64-arm scripts/build.sh
 ```
 
-The full HaiQ client-server run currently aborts during configuration synthesis
-after parsing the model. This is a separate issue from native PRISM loading;
-direct PRISM initialization, standalone Alloy synthesis, and Alloy solution
-parsing all succeed. The next diagnostic target is therefore the interaction
-between HaiQ's solver/translator pipeline and the modern runtime.
+The client-server configuration-synthesis path now succeeds under PRISM 4.11:
+the example parses and generates two configurations. PRISM 4.11 aborts later
+when HaiQ invokes model checking, even for a minimal valid model/property
+probe. The compatibility path therefore currently supports parsing, Alloy
+synthesis, translation, and S-set generation; model-checking API integration
+remains the next task. The PRISM 4.11 native runtime also aborts when HaiQ
+uses legacy engine/strategy-export setters, so those setters are skipped for
+that runtime while preserving the legacy path.
