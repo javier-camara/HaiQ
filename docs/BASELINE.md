@@ -43,5 +43,6 @@ PRISM_HOME=/path/to/prism-4.11-mac64-arm scripts/build.sh
 
 The full HaiQ client-server run currently aborts during configuration synthesis
 after parsing the model. This is a separate issue from native PRISM loading;
-the next diagnostic target is the interaction between the legacy Alloy 4.2
-solver/translator path and the modern runtime.
+direct PRISM initialization, standalone Alloy synthesis, and Alloy solution
+parsing all succeed. The next diagnostic target is therefore the interaction
+between HaiQ's solver/translator pipeline and the modern runtime.
