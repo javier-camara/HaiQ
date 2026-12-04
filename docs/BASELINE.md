@@ -27,3 +27,21 @@ the checked-in macOS native libraries are x86_64, while the host is arm64.
 
 The next platform task is therefore to provide a supported native runtime (or a
 documented container/translation path) before changing model semantics.
+
+## PRISM 4.11 compatibility spike
+
+The official `prism-4.11-mac64-arm` distribution was tested from a temporary
+directory. Its `libprism.dylib` is arm64, and PRISM itself initializes
+successfully on this machine.
+
+HaiQ also compiles against PRISM 4.11 after a small compatibility update in
+`PrismConnector`. Use the official distribution by setting `PRISM_HOME`:
+
+```text
+PRISM_HOME=/path/to/prism-4.11-mac64-arm scripts/build.sh
+```
+
+The full HaiQ client-server run currently aborts during configuration synthesis
+after parsing the model. This is a separate issue from native PRISM loading;
+the next diagnostic target is the interaction between the legacy Alloy 4.2
+solver/translator path and the modern runtime.
