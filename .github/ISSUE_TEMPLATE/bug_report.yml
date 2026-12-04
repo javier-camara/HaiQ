@@ -1,0 +1,38 @@
+name: Bug report
+description: Report a reproducible problem with HaiQ
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the observed behavior and the expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Include the model, command, and smallest useful example.
+    validations:
+      required: true
+  - type: input
+    id: prism
+    attributes:
+      label: PRISM version
+      placeholder: e.g. 4.11
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: OS, architecture, and JDK version
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and output
+      render: text

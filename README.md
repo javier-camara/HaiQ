@@ -73,6 +73,12 @@ The smoke test checks that two configurations are generated and that the
 `rangeP` result is `[0.6,0.6]`. PRISM 4.11 runs model checking successfully,
 but its legacy strategy-export interface is disabled by HaiQ for compatibility.
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, testing, and
+pull-request guidance. Bug reports and feature requests can be opened through
+the GitHub issue templates.
+
 
 # Author
 
