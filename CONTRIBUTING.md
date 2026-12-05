@@ -15,8 +15,9 @@ to review and preserve the historical behavior.
    PRISM_HOME=/path/to/prism-distribution scripts/smoke-test.sh
    ```
 
-The legacy PRISM runtime remains available for compatibility testing through
-`scripts/build.sh` when `PRISM_HOME` is not set.
+The modern build requires `PRISM_HOME` and does not fall back to a bundled
+PRISM runtime. The legacy runtime remains available in the historical tag and
+archive for compatibility testing.
 
 ## Making changes
 

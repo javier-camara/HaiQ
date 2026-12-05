@@ -52,9 +52,10 @@ The command above run from the client-server example folder will analyze the fir
 
 ## Reproducible source build
 
-Compile the Java sources with:
+Compile the Java sources against PRISM 4.11 with:
 
 ```bash
+export PRISM_HOME=/path/to/prism-4.11
 scripts/build.sh
 ```
 
@@ -85,10 +86,10 @@ See [docs/PLATFORM_SUPPORT.md](docs/PLATFORM_SUPPORT.md) for the supported
 operating-system and CPU combinations and the current CI coverage.
 
 The Maven integration test is opt-in because it requires PRISM’s native
-runtime:
+runtime. Pass the PRISM location explicitly to Maven:
 
 ```bash
-PRISM_HOME=/path/to/prism-distribution mvn test
+mvn -Dprism.home="$PRISM_HOME" test
 ```
 
 After compiling, use the maintained launchers from the repository root:

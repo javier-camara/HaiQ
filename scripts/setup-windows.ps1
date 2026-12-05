@@ -35,13 +35,15 @@ $env:Path = "$prismLib;$env:Path"
 Set-Location $repoRoot
 
 $bootstrapArgs = @(
-    "--batch-mode", "install:install-file",
+    "--batch-mode", "--non-recursive",
+    "org.apache.maven.plugins:maven-install-plugin:3.1.4:install-file",
     "-Dfile=haiq-analyzer\lib\alloy4.2.jar",
     "-DgroupId=org.alloytools",
     "-DartifactId=alloy4",
     "-Dversion=4.2",
     "-Dpackaging=jar",
-    "-DgeneratePom=true"
+    "-DgeneratePom=true",
+    "-Dprism.home=$PrismHome"
 )
 & mvn @bootstrapArgs
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

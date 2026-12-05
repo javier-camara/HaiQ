@@ -21,14 +21,29 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Download PRISM 4.11 API for Maven
+        shell: bash
+        run: |
+          curl --fail --location --silent --show-error \
+            "https://github.com/prismmodelchecker/prism/releases/download/v4.11/prism-4.11-linux64-x86.tar.gz" \
+            --output prism.tar.gz
+          tar --extract --gzip --file prism.tar.gz
       - name: Compile
+        env:
+          PRISM_HOME: ${{ github.workspace }}/prism-4.11-linux64-x86
         run: scripts/build.sh
       - name: Bootstrap Alloy for Maven
+        env:
+          PRISM_HOME: ${{ github.workspace }}/prism-4.11-linux64-x86
         run: scripts/bootstrap-maven.sh
       - name: Compile with Maven
-        run: mvn --batch-mode test
+        env:
+          PRISM_HOME: ${{ github.workspace }}/prism-4.11-linux64-x86
+        run: mvn --batch-mode "-Dprism.home=$PRISM_HOME" test
       - name: CLI help smoke test
-        run: java -cp "build/classes:haiq-analyzer/lib/*:haiq-analyzer/libprism/prism.jar" org.jcm.haiq.analyzer.HaiQ -h
+        env:
+          PRISM_HOME: ${{ github.workspace }}/prism-4.11-linux64-x86
+        run: java -cp "build/classes:haiq-analyzer/lib/*:$PRISM_HOME/lib/prism.jar" org.jcm.haiq.analyzer.HaiQ -h
 
   maven-platforms:
     name: Maven on ${{ matrix.os }}
@@ -43,10 +58,23 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Download PRISM 4.11 API for Maven
+        shell: bash
+        run: |
+          curl --fail --location --silent --show-error \
+            "https://github.com/prismmodelchecker/prism/releases/download/v4.11/prism-4.11-linux64-x86.tar.gz" \
+            --output prism.tar.gz
+          tar --extract --gzip --file prism.tar.gz
       - name: Bootstrap Alloy for Maven
-        run: mvn --batch-mode install:install-file "-Dfile=haiq-analyzer/lib/alloy4.2.jar" "-DgroupId=org.alloytools" "-DartifactId=alloy4" "-Dversion=4.2" "-Dpackaging=jar" "-DgeneratePom=true"
+        shell: bash
+        env:
+          PRISM_HOME: ${{ github.workspace }}/prism-4.11-linux64-x86
+        run: scripts/bootstrap-maven.sh
       - name: Run Maven tests
-        run: mvn --batch-mode test
+        shell: bash
+        env:
+          PRISM_API_HOME: ${{ github.workspace }}/prism-4.11-linux64-x86
+        run: mvn --batch-mode "-Dprism.home=$PRISM_API_HOME" test
       - name: Validate Windows setup script
         if: runner.os == 'Windows'
         shell: pwsh

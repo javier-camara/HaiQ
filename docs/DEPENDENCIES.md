@@ -20,22 +20,22 @@ The Maven build uses a normal dependency for Alloy 4.2 after running
 JAR and is not published to Maven Central. PRISM remains a system dependency
 paired with its platform-specific native runtime.
 
-`scripts/build.sh` selects exactly one PRISM runtime. With no `PRISM_HOME`, it
-uses the legacy runtime under `haiq-analyzer/libprism`. With `PRISM_HOME`, it
-uses only that distribution's `lib` directory and does not add the legacy
-PRISM jars.
+The modern source tree does not bundle PRISM. `scripts/build.sh`,
+`scripts/haiq.sh`, and the Windows launcher require `PRISM_HOME` to point to an
+official PRISM 4.11 distribution and use only that distribution's `lib`
+directory.
 
-## Retained legacy distribution files
+## Historical distribution files
 
-The `haiq-analyzer/dist-bin` tree contains the original pre-built package,
-including PRISM 4.5, historical source jars, and platform-specific
-native libraries. These files are retained for historical reproducibility and
-are not used by the modern source build.
+The obsolete `haiq-analyzer/dist-bin` pre-built package was removed from the
+modern branch. It included PRISM 4.5, historical source jars, and
+platform-specific native libraries, but was not used by the modern source
+build. The original files remain available in the `legacy-v0.2a` tag and
+`legacy-archive` branch.
 
-The original `haiq-analyzer/libprism` directory also contains Windows and
-macOS native libraries. They remain available for the archived legacy path;
-they are not a portable runtime and should not be copied into a modern PRISM
-installation.
+The former `haiq-analyzer/libprism` directory was removed from the modern
+branch because it duplicated an outdated, platform-specific PRISM runtime. It
+remains available in the `legacy-v0.2a` tag/`legacy-archive` branch.
 
 ## Runtime guidance
 
