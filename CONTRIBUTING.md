@@ -6,7 +6,7 @@ to review and preserve the historical behavior.
 
 ## Development setup
 
-1. Install JDK 8 or later and Alloy 4.2.
+1. Install JDK 17 or later and Alloy 4.2.
 2. Obtain an official PRISM distribution appropriate for your platform.
 3. Set `PRISM_HOME` to the PRISM distribution root.
 4. Compile and run the regression test:

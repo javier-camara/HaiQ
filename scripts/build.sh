@@ -3,7 +3,7 @@
 set -euo pipefail
 
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-source_dir="$repo_root/haiq-analyzer/src"
+source_dir="$repo_root/src/main/java"
 build_dir="$repo_root/build/classes"
 prism_home="${PRISM_HOME:-}"
 prism_jar="$prism_home/lib/prism.jar"
