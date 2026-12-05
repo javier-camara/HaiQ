@@ -1,7 +1,6 @@
 # Windows installation
 
-This guide verifies HaiQ v0.3.0 from the published source archive on a
-64-bit Windows installation.
+This guide verifies a HaiQ source release on a 64-bit Windows installation.
 
 ## Prerequisites
 
@@ -20,8 +19,8 @@ javac -version
 mvn -version
 ```
 
-Download HaiQ from the [v0.3.0 release](https://github.com/javier-camara/HaiQ/releases/tag/v0.3.0)
-and extract it, for example, to `C:\Tools\HaiQ-0.3.0`.
+Download HaiQ from the [latest release](https://github.com/javier-camara/HaiQ/releases)
+and extract it, for example, to `C:\Tools\HaiQ`.
 
 Install PRISM from the [official PRISM downloads](https://www.prismmodelchecker.org/download/),
 for example to `C:\Tools\prism-4.11`. Set `PRISM_HOME` to the PRISM root:
@@ -41,7 +40,7 @@ runs the Maven tests. The quotes around the `-D` arguments are handled by the
 script because they are required by PowerShell.
 
 ```powershell
-Set-Location C:\Tools\HaiQ-0.3.0
+Set-Location C:\Tools\HaiQ
 
 .\scripts\setup-windows.cmd
 ```

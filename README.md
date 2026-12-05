@@ -18,17 +18,17 @@ You can read more about these languages and see some examples in the [HaiQ paper
 
 ## Prerequisites
 
-- JDK 8 or later.
-- Alloy 4.2 and a PRISM distribution. The reproducible source build uses the
-  bundled legacy PRISM runtime by default; modern PRISM distributions can be
-  selected with `PRISM_HOME`.
+- JDK 17 or later.
+- Alloy 4.2 and a local PRISM 4.11 distribution. PRISM is not bundled because
+  its native runtime must match the host operating system and CPU architecture.
 
 ## Installation
 
 Download the source archive from the [latest release](https://github.com/javier-camara/HaiQ/releases)
 and follow the platform-specific instructions in
 [docs/PLATFORM_SUPPORT.md](docs/PLATFORM_SUPPORT.md). Windows users should
-start with [docs/WINDOWS.md](docs/WINDOWS.md).
+start with [docs/WINDOWS.md](docs/WINDOWS.md), and macOS users with
+[docs/MACOS.md](docs/MACOS.md).
 
 HaiQ is currently distributed as source code plus an external PRISM runtime.
 The maintained launchers are `scripts/haiq.sh` for POSIX systems and
@@ -84,6 +84,16 @@ platform-specific native files.
 
 See [docs/PLATFORM_SUPPORT.md](docs/PLATFORM_SUPPORT.md) for the supported
 operating-system and CPU combinations and the current CI coverage.
+
+On macOS, the complete local setup can be checked with:
+
+```bash
+export PRISM_HOME=/path/to/prism-4.11-mac64-arm
+scripts/setup-macos.sh
+```
+
+Use the `mac64-x86` PRISM distribution on Intel Macs. The setup script does
+not download PRISM; install the matching official distribution first.
 
 The Maven integration test is opt-in because it requires PRISM’s native
 runtime. Pass the PRISM location explicitly to Maven:
