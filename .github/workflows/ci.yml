@@ -65,7 +65,7 @@ jobs:
           tar --extract --gzip --file prism.tar.gz
       - name: Bootstrap Alloy for Maven
         shell: bash
-        run: mvn --batch-mode install:install-file "-Dfile=haiq-analyzer/lib/alloy4.2.jar" "-DgroupId=org.alloytools" "-DartifactId=alloy4" "-Dversion=4.2" "-Dpackaging=jar" "-DgeneratePom=true"
+        run: scripts/bootstrap-maven.sh
       - name: Run Maven tests
         shell: bash
         env:

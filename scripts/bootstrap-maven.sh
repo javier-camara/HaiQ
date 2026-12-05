@@ -14,12 +14,13 @@ if ! command -v mvn >/dev/null 2>&1; then
   exit 1
 fi
 
-mvn --batch-mode install:install-file \
-  -Dfile="$ALLOY_JAR" \
-  -DgroupId=org.alloytools \
-  -DartifactId=alloy4 \
-  -Dversion=4.2 \
-  -Dpackaging=jar \
-  -DgeneratePom=true
+mvn --batch-mode --non-recursive \
+  org.apache.maven.plugins:maven-install-plugin:3.1.4:install-file \
+  "-Dfile=$ALLOY_JAR" \
+  "-DgroupId=org.alloytools" \
+  "-DartifactId=alloy4" \
+  "-Dversion=4.2" \
+  "-Dpackaging=jar" \
+  "-DgeneratePom=true"
 
 echo "Installed Alloy 4.2 into the local Maven repository."
