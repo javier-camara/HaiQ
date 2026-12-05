@@ -31,9 +31,9 @@ does not combine the legacy PRISM JAR with a PRISM installation supplied via
 ## Historical distribution and retained binaries
 
 The modern branch does not bundle PRISM. Historical PRISM files remain
-available in the `legacy-v0.2a` tag/`legacy-archive` branch and in the retained
-`haiq-analyzer/dist-bin/` archive. Those historical sources contain additional
-PRISM-era libraries and native components, including:
+available in the `legacy-v0.2a` tag and `legacy-archive` branch. Those
+historical sources contain additional PRISM-era libraries and native
+components, including:
 
 - PRISM and its bundled Colt, EPS Graphics, JAS, JFreeChart, JCommon,
   jhoafparser, Nailgun, lp_solve, PPL, and logging components.

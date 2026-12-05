@@ -25,12 +25,13 @@ The modern source tree does not bundle PRISM. `scripts/build.sh`,
 official PRISM 4.11 distribution and use only that distribution's `lib`
 directory.
 
-## Retained legacy distribution files
+## Historical distribution files
 
-The `haiq-analyzer/dist-bin` tree contains the original pre-built package,
-including PRISM 4.5, historical source jars, and platform-specific
-native libraries. These files are retained for historical reproducibility and
-are not used by the modern source build.
+The obsolete `haiq-analyzer/dist-bin` pre-built package was removed from the
+modern branch. It included PRISM 4.5, historical source jars, and
+platform-specific native libraries, but was not used by the modern source
+build. The original files remain available in the `legacy-v0.2a` tag and
+`legacy-archive` branch.
 
 The former `haiq-analyzer/libprism` directory was removed from the modern
 branch because it duplicated an outdated, platform-specific PRISM runtime. It

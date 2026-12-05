@@ -14,8 +14,9 @@ scripts/build.sh
 The original baseline compiled against the older PRISM API in the now-archived
 `haiq-analyzer/libprism/prism.jar`. The current branch compiles against an
 official PRISM 4.11 installation selected with `PRISM_HOME`. The PRISM 4.5
-archive under `dist-bin` exposes a different API and does not compile the
-current source unchanged.
+historical archive exposed a different API and did not compile the current
+source unchanged; it is preserved in the legacy tag/archive rather than the
+modern branch.
 
 ## CLI smoke test
 
