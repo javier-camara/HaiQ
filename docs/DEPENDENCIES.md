@@ -13,7 +13,7 @@ The source build uses:
   these from Maven Central when using `pom.xml`.
 - JSON Simple 1.1.1 for configuration and policy serialization. Maven resolves
   this from Maven Central when using `pom.xml`.
-- PRISM from either the legacy bundled runtime or an external `PRISM_HOME`.
+- PRISM 4.11 from an external `PRISM_HOME` for the supported current runtime.
 
 The Maven build uses a normal dependency for Alloy 4.2 after running
 `scripts/bootstrap-maven.sh`. Alloy 4.2 is distributed as a standalone legacy
@@ -39,13 +39,14 @@ installation.
 
 ## Runtime guidance
 
-For current development, use an official PRISM distribution and set
-`PRISM_HOME` to its root. The local regression command is:
+For current development, use an official PRISM 4.11 distribution and set
+`PRISM_HOME` to its root. The Windows launcher configures the native DLL
+search path automatically. The local regression command is:
 
 ```bash
 PRISM_HOME=/path/to/prism-distribution scripts/smoke-test.sh
 ```
 
-Do not place multiple PRISM versions on the same runtime classpath. Strategy
-generation/export through the legacy PRISM interface is disabled for PRISM
-4.11 compatibility; ordinary model checking remains supported.
+Do not place multiple PRISM versions on the same runtime classpath. The
+property parser has a small compatibility adapter for the historical bundled
+runtime and PRISM 4.11, but the latter is the supported current version.

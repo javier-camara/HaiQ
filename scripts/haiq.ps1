@@ -14,6 +14,11 @@ if (-not (Test-Path -LiteralPath $prismJar -PathType Leaf)) {
     throw "PRISM_HOME must contain lib/prism.jar"
 }
 
+# Java uses java.library.path to locate the first native library, but Windows
+# uses PATH to resolve that library's dependent DLLs (for example jdd.dll).
+# Configure both so callers do not need to edit PATH manually.
+$env:Path = "$prismLib;$env:Path"
+
 $classes = Join-Path $repoRoot "build\classes"
 if (-not (Test-Path -LiteralPath $classes -PathType Container)) {
     $classes = Join-Path $repoRoot "target\classes"

@@ -16,6 +16,8 @@ import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.Objects;
 import java.util.HashMap;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 
 import parser.*;
 import parser.ast.ModulesFile;
@@ -220,13 +222,37 @@ public class PrismConnector {
 	
 	public static void loadPropertyFromString(String propertyString){
 		try { // PRISM property parsing						
-			//m_propertiesFile = m_prism.parsePropertiesString(m_modulesFile, property);
-			m_propertiesFile = m_prism.parsePropertiesString(m_modulesFile, propertyString);
+			m_propertiesFile = parsePropertiesStringCompat(propertyString);
 					
 		}
 		catch (PrismException e) {
 			System.out.println("Error PE1: " + e.getMessage());
 			System.exit(1);
+		}
+	}
+
+	/**
+	 * Parse a property string across the PRISM API generations used by HaiQ.
+	 * PRISM 4.11 exposes the one-argument overload, while the historical
+	 * bundled runtime exposes the ModulesFile overload.
+	 */
+	private static PropertiesFile parsePropertiesStringCompat(String propertyString) throws PrismException {
+		try {
+			try {
+				Method currentApi = Prism.class.getMethod("parsePropertiesString", String.class);
+				return (PropertiesFile) currentApi.invoke(m_prism, propertyString);
+			} catch (NoSuchMethodException ignored) {
+				Method legacyApi = Prism.class.getMethod("parsePropertiesString", ModulesFile.class, String.class);
+				return (PropertiesFile) legacyApi.invoke(m_prism, m_modulesFile, propertyString);
+			}
+		} catch (InvocationTargetException e) {
+			Throwable cause = e.getCause();
+			if (cause instanceof PrismException) {
+				throw (PrismException) cause;
+			}
+			throw new PrismException("PRISM failed to parse the property string: " + cause);
+		} catch (ReflectiveOperationException e) {
+			throw new PrismException("Unsupported PRISM API: cannot parse a property string (" + e + ")");
 		}
 	}
 
