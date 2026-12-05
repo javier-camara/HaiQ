@@ -45,7 +45,7 @@ Every example contains a script to run analysis of different properties. To do t
 Alternatively, you can run the analysis directly from the command line. For instance, you can run the following command for the analysis of the simple client-server example
 
 ```
-haiq -model[clientserver.haiq] -properties[0]
+haiq '-model[clientserver.haiq]' '-properties[0]'
 ```
 
 The command above run from the client-server example folder will analyze the first M-PCTL property defined in the haiq model file (assuming that the haiq binary folder is in your path environment variable).
@@ -105,7 +105,7 @@ mvn -Dprism.home="$PRISM_HOME" test
 After compiling, use the maintained launchers from the repository root:
 
 ```bash
-scripts/haiq.sh -model[examples/clientserver/clientserver.haiq] -properties[0]
+scripts/haiq.sh '-model[examples/clientserver/clientserver.haiq]' '-properties[0]'
 ```
 
 On Windows, use `scripts\haiq.cmd` or `scripts\haiq.ps1`. Set `PRISM_HOME`

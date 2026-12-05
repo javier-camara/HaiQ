@@ -23,7 +23,7 @@ or change shell startup files.
 To use HaiQ later in the same Terminal session, keep `PRISM_HOME` set and run:
 
 ```bash
-scripts/haiq.sh -model[examples/clientserver/clientserver.haiq] -properties[0]
+scripts/haiq.sh '-model[examples/clientserver/clientserver.haiq]' '-properties[0]'
 ```
 
 To make the setting persistent, add the `export PRISM_HOME=...` line to the
