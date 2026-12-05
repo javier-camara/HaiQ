@@ -73,5 +73,5 @@ cat <<EOF
 
 HaiQ is configured successfully.
 Run the client/server example with:
-  scripts/haiq.sh -model[examples/clientserver/clientserver.haiq] -properties[0]
+  scripts/haiq.sh '-model[examples/clientserver/clientserver.haiq]' '-properties[0]'
 EOF
