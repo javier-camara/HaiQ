@@ -19,8 +19,12 @@ You can read more about these languages and see some examples in the [HaiQ paper
 ## Prerequisites
 
 - JDK 17 or later.
-- Alloy 4.2 and a local PRISM 4.11 distribution. PRISM is not bundled because
-  its native runtime must match the host operating system and CPU architecture.
+- A local PRISM 4.11 distribution matching the operating system and CPU
+  architecture. PRISM is not bundled because its native runtime is
+  platform-specific.
+
+Alloy 4.2 is included as a dependency JAR and is installed into the local
+Maven repository by the provided bootstrap script.
 
 ## Installation
 
@@ -30,25 +34,30 @@ and follow the platform-specific instructions in
 start with [docs/WINDOWS.md](docs/WINDOWS.md), and macOS users with
 [docs/MACOS.md](docs/MACOS.md).
 
-HaiQ is currently distributed as source code plus an external PRISM runtime.
-The maintained launchers are `scripts/haiq.sh` for POSIX systems and
+HaiQ is distributed as source code. PRISM 4.11 must be installed separately
+because its native runtime is platform-specific. The maintained launchers are
+`scripts/haiq.sh` for POSIX systems and
 `scripts/haiq.ps1` or `scripts/haiq.cmd` for Windows.
 
 ## Running the examples
 
-Every example contains a script to run analysis of different properties. To do that, go into the right example directory, and type
+Most examples contain a `run.sh` script with commands for analyzing different
+properties. To use one, go into the appropriate example directory and type:
 
 ```
 ./run.sh
 ```
 
-Alternatively, you can run the analysis directly from the command line. For instance, you can run the following command for the analysis of the simple client-server example
+Alternatively, you can run the maintained launcher directly. For example,
+from the client-server example directory:
 
 ```
-haiq '-model[clientserver.haiq]' '-properties[0]'
+../../scripts/haiq.sh '-model[./clientserver.haiq]' '-properties[0]'
 ```
 
-The command above run from the client-server example folder will analyze the first M-PCTL property defined in the haiq model file (assuming that the haiq binary folder is in your path environment variable).
+This analyzes the first M-PCTL property defined in the client-server model.
+The bracketed arguments are quoted so that the command works in zsh as well
+as other POSIX shells.
 
 ## Reproducible source build
 
@@ -109,8 +118,7 @@ scripts/haiq.sh '-model[examples/clientserver/clientserver.haiq]' '-properties[0
 ```
 
 On Windows, use `scripts\haiq.cmd` or `scripts\haiq.ps1`. Set `PRISM_HOME`
-to a platform- and architecture-matched PRISM distribution when using a
-modern runtime.
+to the PRISM 4.11 installation directory.
 
 For a clean Windows installation, see [docs/WINDOWS.md](docs/WINDOWS.md).
 
@@ -123,10 +131,15 @@ the GitHub issue templates.
 ## License
 
 HaiQ's original code is licensed under the [Apache License, Version 2.0](LICENSE).
-The repository also contains third-party libraries and legacy distribution
-artifacts that remain subject to their own licenses; see
+The repository also contains third-party libraries. Historical distribution
+artifacts are preserved in the `legacy-v0.2a` tag and `legacy-archive` branch;
+all remain subject to their own licenses. See
 [`docs/DEPENDENCIES.md`](docs/DEPENDENCIES.md) and
 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
+The current supported runtime is PRISM 4.11. Older bundled PRISM versions are
+retained only in the historical archive and are not supported by the modern
+build.
 
 
 # Author
