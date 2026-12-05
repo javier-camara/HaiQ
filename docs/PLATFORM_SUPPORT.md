@@ -15,9 +15,17 @@ The native PRISM runtime must match the host operating system and CPU:
 | macOS Apple Silicon | `mac64-arm` | Yes (`macos-latest`) |
 | Windows x86-64 | `win64-x86-installer.exe` | Java/Maven CI only; native smoke test manual |
 
-Download PRISM from the [official PRISM releases](https://github.com/prismmodelchecker/prism/releases)
-and set `PRISM_HOME` to the unpacked/installed distribution. The HaiQ
-launcher uses the PRISM Java archive and native library from that directory.
+Install PRISM 4.11 from the [official PRISM releases](https://github.com/prismmodelchecker/prism/releases)
+and set `PRISM_HOME` to the unpacked/installed distribution. HaiQ does not
+download or bundle PRISM: the launcher uses the PRISM Java archive and native
+library from that directory.
+
+On macOS, the recommended setup is:
+
+```bash
+export PRISM_HOME=/path/to/prism-4.11-mac64-arm  # use mac64-x86 on Intel
+scripts/setup-macos.sh
+```
 
 The repository's CI runs the client/server smoke test against PRISM 4.11 on
 Linux x86-64 and both current GitHub-hosted macOS architectures. Windows is
