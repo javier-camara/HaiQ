@@ -21,7 +21,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Download PRISM 4.11 API/runtime
+      - name: Download PRISM 4.11 API for Maven
         shell: bash
         run: |
           curl --fail --location --silent --show-error \
@@ -56,7 +56,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Download PRISM 4.11 API/runtime
+      - name: Download PRISM 4.11 API for Maven
         shell: bash
         run: |
           curl --fail --location --silent --show-error \
@@ -69,8 +69,8 @@ jobs:
       - name: Run Maven tests
         shell: bash
         env:
-          PRISM_HOME: ${{ github.workspace }}/prism-4.11-linux64-x86
-        run: mvn --batch-mode "-Dprism.home=$PRISM_HOME" test
+          PRISM_API_HOME: ${{ github.workspace }}/prism-4.11-linux64-x86
+        run: mvn --batch-mode "-Dprism.home=$PRISM_API_HOME" test
       - name: Validate Windows setup script
         if: runner.os == 'Windows'
         shell: pwsh
