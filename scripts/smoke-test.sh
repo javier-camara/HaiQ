@@ -23,7 +23,7 @@ done < <(find "$prism_home/lib" "$repo_root/haiq-analyzer/lib" -maxdepth 1 -type
 tmp_path=$(mktemp -d "${TMPDIR:-/tmp}/haiq-smoke.XXXXXX")
 trap 'rm -rf "$tmp_path"' EXIT
 
-output=$(HAIQ_TMP_PATH="$tmp_path" java \
+output=$(PATH="$prism_home/lib:$PATH" HAIQ_TMP_PATH="$tmp_path" java \
   -Djava.library.path="$prism_home/lib" \
   -cp "$classpath" \
   org.jcm.haiq.analyzer.HaiQ \

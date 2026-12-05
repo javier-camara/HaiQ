@@ -33,31 +33,29 @@ Test-Path "$env:PRISM_HOME\lib\prism.jar"
 
 The second command must return `True`.
 
-## Build and test
+## Configure, build, and test
 
-From the HaiQ directory, bootstrap the bundled Alloy 4.2 JAR and run the
-Maven tests. The quotes around the `-D` arguments are required by PowerShell.
+From the HaiQ directory, run the setup script. It checks Java, Maven, and
+PRISM, bootstraps the bundled Alloy 4.2 JAR, configures native DLL lookup, and
+runs the Maven tests. The quotes around the `-D` arguments are handled by the
+script because they are required by PowerShell.
 
 ```powershell
 Set-Location C:\Tools\HaiQ-0.3.0
 
-mvn --batch-mode install:install-file `
-  "-Dfile=haiq-analyzer\lib\alloy4.2.jar" `
-  "-DgroupId=org.alloytools" `
-  "-DartifactId=alloy4" `
-  "-Dversion=4.2" `
-  "-Dpackaging=jar" `
-  "-DgeneratePom=true"
-
-mvn --batch-mode test
+.\scripts\setup-windows.cmd
 ```
 
-The Windows Maven test validates compilation and the portable test suite. The
-optional Unix-shell integration test may be skipped on Windows.
+The `.cmd` wrapper bypasses PowerShell's script-policy restriction for this
+repository script. To configure the current session without running tests,
+use `-SkipTests`. The optional Unix-shell integration test may be skipped on
+Windows.
 
 ## Run HaiQ with PRISM
 
-Run the client/server example through the maintained PowerShell launcher:
+Run the client/server example through the maintained PowerShell launcher. The
+launcher automatically adds PRISM's native `lib` directory to `PATH`, so no
+manual DLL setup is required:
 
 ```powershell
 $env:HAIQ_TMP_PATH = Join-Path $env:TEMP "haiq"

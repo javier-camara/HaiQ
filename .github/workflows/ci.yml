@@ -47,6 +47,15 @@ jobs:
         run: mvn --batch-mode install:install-file "-Dfile=haiq-analyzer/lib/alloy4.2.jar" "-DgroupId=org.alloytools" "-DartifactId=alloy4" "-Dversion=4.2" "-Dpackaging=jar" "-DgeneratePom=true"
       - name: Run Maven tests
         run: mvn --batch-mode test
+      - name: Validate Windows setup script
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          [System.Management.Automation.Language.Parser]::ParseFile(
+            "scripts/setup-windows.ps1",
+            [ref]$null,
+            [ref]$null
+          ) | Out-Null
 
   prism-smoke:
     name: PRISM smoke test on ${{ matrix.os }}
