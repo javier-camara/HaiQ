@@ -5,11 +5,12 @@ set -euo pipefail
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 source_dir="$repo_root/haiq-analyzer/src"
 build_dir="$repo_root/build/classes"
-prism_home="${PRISM_HOME:-$repo_root/haiq-analyzer/libprism}"
+prism_home="${PRISM_HOME:-}"
 prism_jar="$prism_home/lib/prism.jar"
 
-if [ -z "${PRISM_HOME:-}" ]; then
-  prism_jar="$repo_root/haiq-analyzer/libprism/prism.jar"
+if [ -z "$prism_home" ] || [ ! -f "$prism_jar" ]; then
+  echo "error: PRISM_HOME must point to a PRISM distribution containing lib/prism.jar" >&2
+  exit 1
 fi
 
 if ! command -v javac >/dev/null 2>&1; then
@@ -19,13 +20,9 @@ fi
 
 mkdir -p "$build_dir"
 
-# By default, compile against the legacy PRISM API bundled with HaiQ. Set
-# PRISM_HOME to an official PRISM distribution to compile against that API.
+# Compile against the official PRISM distribution selected by PRISM_HOME.
 classpath="$prism_jar"
 dependency_dirs=("$prism_home/lib" "$repo_root/haiq-analyzer/lib")
-if [ -z "${PRISM_HOME:-}" ]; then
-  dependency_dirs+=("$repo_root/haiq-analyzer/libprism")
-fi
 for dependency_dir in "${dependency_dirs[@]}"; do
   [ -d "$dependency_dir" ] || continue
   while IFS= read -r -d '' jar_file; do

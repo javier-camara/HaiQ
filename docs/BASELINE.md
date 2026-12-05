@@ -11,9 +11,11 @@ On 2026-12-04, all 41 Java source files compiled with:
 scripts/build.sh
 ```
 
-The source is compatible with the older PRISM API in
-`haiq-analyzer/libprism/prism.jar`. The PRISM 4.5 archive under `dist-bin`
-exposes a different API and does not compile the current source unchanged.
+The original baseline compiled against the older PRISM API in the now-archived
+`haiq-analyzer/libprism/prism.jar`. The current branch compiles against an
+official PRISM 4.11 installation selected with `PRISM_HOME`. The PRISM 4.5
+archive under `dist-bin` exposes a different API and does not compile the
+current source unchanged.
 
 ## CLI smoke test
 
@@ -21,12 +23,10 @@ The compiled CLI starts successfully and displays help with the `-h` option.
 
 ## Client-server example
 
-The client-server model parses successfully and reaches configuration
-generation. Full analysis cannot currently initialize PRISM on Apple Silicon:
-the checked-in macOS native libraries are x86_64, while the host is arm64.
-
-The next platform task is therefore to provide a supported native runtime (or a
-documented container/translation path) before changing model semantics.
+The original client-server run reached configuration generation but could not
+initialize the checked-in x86_64 macOS native libraries on Apple Silicon. That
+bundled-runtime limitation is resolved on the current branch by requiring the
+matching official PRISM 4.11 distribution.
 
 ## PRISM 4.11 compatibility spike
 

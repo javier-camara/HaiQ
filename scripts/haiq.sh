@@ -4,16 +4,16 @@ set -euo pipefail
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 prism_home=${PRISM_HOME:-}
 
-if [[ -n "$prism_home" ]]; then
-  prism_lib="$prism_home/lib"
-  prism_jar="$prism_lib/prism.jar"
-  if [[ ! -f "$prism_jar" ]]; then
-    echo "error: PRISM_HOME must contain lib/prism.jar" >&2
-    exit 1
-  fi
-else
-  prism_lib="$repo_root/haiq-analyzer/libprism"
-  prism_jar="$prism_lib/prism.jar"
+if [[ -z "$prism_home" ]]; then
+  echo "error: PRISM_HOME must point to a PRISM distribution containing lib/prism.jar" >&2
+  exit 1
+fi
+
+prism_lib="$prism_home/lib"
+prism_jar="$prism_lib/prism.jar"
+if [[ ! -f "$prism_jar" ]]; then
+  echo "error: PRISM_HOME must contain lib/prism.jar" >&2
+  exit 1
 fi
 
 classes_dir="$repo_root/build/classes"

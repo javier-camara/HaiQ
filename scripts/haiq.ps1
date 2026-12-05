@@ -4,10 +4,10 @@ $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $prismHome = $env:PRISM_HOME
 
 if ([string]::IsNullOrWhiteSpace($prismHome)) {
-    $prismLib = Join-Path $repoRoot "haiq-analyzer\libprism"
-} else {
-    $prismLib = Join-Path $prismHome "lib"
+    throw "PRISM_HOME must point to the PRISM 4.11 installation directory"
 }
+
+$prismLib = Join-Path $prismHome "lib"
 
 $prismJar = Join-Path $prismLib "prism.jar"
 if (-not (Test-Path -LiteralPath $prismJar -PathType Leaf)) {
