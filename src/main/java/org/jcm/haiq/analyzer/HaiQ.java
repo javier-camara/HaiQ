@@ -263,10 +263,8 @@ public class HaiQ {
 		// Read environment variables
 		Map<String, String> env = System.getenv();
         for (String envName : env.keySet()) {
-            //System.out.format("%s=%s%n", envName, env.get(envName));
             if (Objects.equals(envName, "HAIQ_TMP_PATH")){
             	m_tmp_path = env.get(envName);
-            	//System.out.println(m_tmp_path+"/tmp.als");
             }
         }
 		
@@ -314,7 +312,6 @@ public class HaiQ {
 		
 		// Set constant definitions for the solver
 		if (!Objects.equals(m_consts_string, null)){
-				//System.out.println(m_consts_string);
 				hqs.setConstantDefinitions(m_consts_string);
 		}
 		// Check solution to property

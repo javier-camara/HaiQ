@@ -133,7 +133,6 @@ public class PrismTranslator {
 		String res="";
 		String prefix_dollar = prefix.replaceAll("_", "\\$");
 		for (Map.Entry<String, AlloySolutionNode> e : m_alloy_solution.getRelated(m_alloy_solution.getNode(prefix_dollar),relation).entrySet()){
-			//System.out.println("AAA:"+String.valueOf(e.getKey())+" BBBB:"+String.valueOf(e.getValue()));
 			
 			String postfix = e.getValue().getId().replaceAll("\\$", "_");
 			String action_expanded = "_"+c.getAction().getId()+"_";
@@ -142,7 +141,6 @@ public class PrismTranslator {
 			else
 				action_expanded += postfix+"_"+prefix;
 			
-			//System.out.println("ACTION EXPANDED:"+ action_expanded);
 			res += generateCommand(c, prefix, action_expanded, postfix);
 			this.m_commands_generated++;
 		}
@@ -435,8 +433,6 @@ public class PrismTranslator {
 	public String generateRewardStructure(HQRewardStructure r){
 		String res = "rewards " + "\""+r.getId()+"\"\n"; 
 		for (HQReward e: r.getRewards()){
-			//System.out.println(e.toString());
-			//System.out.println(generateReward(e));
 			res += generateReward(e);
 		}
 		res += "endrewards\n\n";
@@ -528,9 +524,7 @@ public class PrismTranslator {
 		
 		for (Map.Entry<String, AlloySolutionNode> e : m_alloy_solution.getNodes().entrySet()){
 			String processType = e.getValue().getId().split("\\$")[0];
-			//System.out.println("PROCESS TYPE:"+processType);
 			String processInstance = e.getValue().getId().replaceAll("\\$", "_");
-			//System.out.println("PROCESS INSTANCE: "+processInstance);
 			res += generateProcess (m_bmodel.getProcesses().get(processType), processInstance);
 		}
 		

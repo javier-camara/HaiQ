@@ -92,11 +92,4 @@ public class newPolicyReader {
     public ArrayList<String> getPlan() {
         return m_plan;
     }
-      
-    
-	public static void main(String[] args) {
-		// TODO Auto-generated method stub
-
-	}
-
 }

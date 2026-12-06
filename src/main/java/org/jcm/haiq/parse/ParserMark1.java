@@ -250,10 +250,8 @@ public class ParserMark1 {
 		String[] e = s.replaceAll("label ", "").trim().split("\\[");
 		if (m_debug) System.out.println("\t >>> Label definition:" + s);
 		String id = e[0].trim();
-//		System.out.println(id);
 		String[] be = e[1].trim().split("=");
 		String qString = be[0].trim().split(" ")[0];
-//		System.out.println(qString);
 		QuantifierType q = QuantifierType.NONE;
 		if (Objects.equals(qString,"all"))
 			q = QuantifierType.ALL;
@@ -262,9 +260,7 @@ public class ParserMark1 {
 		if (Objects.equals(qString,"one"))
 			q = QuantifierType.ONE;
 		String typeString=be[0].split(":")[0].split(" ")[1];
-//		System.out.println(typeString);
 		String predString=e[1].split(":")[1].replaceAll("\\]", "");
-//		System.out.println(predString);
 		HQPredicate p = parseBinaryPredicate(predString);
 		HQLabel l = new HQLabel(id, q, typeString, p);
 		if (m_debug) System.out.println("\t Label added: "+l.toString());				
@@ -369,8 +365,6 @@ public class ParserMark1 {
 					m_current_process.add(line);
 			} else if (m_reading_relation_collection) {  // Incorporate line into current relation collection
 					if (!isRelationCollectionDeclaration(line) && !isRelationCollectionDeclarationEnd(line)) {
-						//if (m_debug) 
-						//	System.out.println("Adding to " + m_current_relation_collection_id + ": " + line);
 						m_current_relation_collection.add(line);
 					}
 					
@@ -384,8 +378,6 @@ public class ParserMark1 {
 							}
 						HQRelationCollection new_rc = parseRelationCollection(m_current_relation_collection_id, m_current_relation_collection);  // Parse the process
 						m_bmodel.addRelationCollection(new_rc);
-						//System.out.println("***"+ new_rc.toString());
-						//System.out.println("********* "+new_rc.getValue("psAW0"));
 					}
 					
 				}
@@ -712,7 +704,6 @@ public class ParserMark1 {
 		String[] preds = s.split("\\&");
 		for (int i=0; i<preds.length;i++){
 			preds[i] = trimParentheses(preds[i].trim());
-			//System.out.println(preds[i]);		
 			
 			if (isUnaryPredicate(preds[i])){ // If we have a unary predicate, add guard
 				g.addPredicate(new HQPredicate (new HQExpression(preds[i]), RelationType.UNARY, new HQExpression("")));
@@ -720,7 +711,6 @@ public class ParserMark1 {
 				g.addPredicate(parseBinaryPredicate(preds[i]));
 			}						
 		}		
-		//System.out.println(g.toString());
 		return g;
 	}
 	
