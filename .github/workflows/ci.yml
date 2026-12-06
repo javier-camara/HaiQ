@@ -46,7 +46,7 @@ jobs:
       - name: CLI help smoke test
         env:
           PRISM_HOME: ${{ github.workspace }}/prism-4.11-linux64-x86
-        run: java -cp "build/classes:haiq-analyzer/lib/*:$PRISM_HOME/lib/prism.jar" org.jcm.haiq.analyzer.HaiQ -h
+        run: java -cp "build/classes:lib/*:$PRISM_HOME/lib/prism.jar" org.jcm.haiq.analyzer.HaiQ -h
 
   maven-platforms:
     name: Maven on ${{ matrix.os }}
