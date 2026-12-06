@@ -21,6 +21,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Validate example Bash launchers
+        shell: bash
+        run: bash -n examples/*/run.sh
       - name: Download PRISM 4.11 API for Maven
         shell: bash
         run: |
@@ -75,15 +78,24 @@ jobs:
         env:
           PRISM_API_HOME: ${{ github.workspace }}/prism-4.11-linux64-x86
         run: mvn --batch-mode "-Dprism.home=$PRISM_API_HOME" test
-      - name: Validate Windows setup script
+      - name: Validate PowerShell launchers
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          [System.Management.Automation.Language.Parser]::ParseFile(
-            "scripts/setup-windows.ps1",
-            [ref]$null,
-            [ref]$null
-          ) | Out-Null
+          $files = @(Get-ChildItem scripts/setup-windows.ps1, examples/*/run.ps1)
+          foreach ($file in $files) {
+            $tokens = $null
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile(
+              $file.FullName,
+              [ref]$tokens,
+              [ref]$errors
+            ) | Out-Null
+            if ($errors.Count -gt 0) {
+              $errors | ForEach-Object { Write-Error "$($file.FullName): $_" }
+              exit 1
+            }
+          }
 
   prism-smoke:
     name: PRISM smoke test on ${{ matrix.os }}

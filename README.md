@@ -48,6 +48,10 @@ properties. To use one, go into the appropriate example directory and type:
 ./run.sh
 ```
 
+The Unix launchers use Bash and can be started from any working directory.
+On Windows, use the corresponding `run.ps1` PowerShell script or `run.cmd`
+wrapper in the example directory.
+
 Alternatively, you can run the maintained launcher directly. For example,
 from the client-server example directory:
 
