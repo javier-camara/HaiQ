@@ -72,10 +72,6 @@ public class PrismConnector {
 		m_tmp_path = tmp_path;
 	}
 	
-//	public PrismConnector(PrismConnectorMode mode) {
-//		return PrismConnector(mode, "stdout");
-//	}
-	
 	public PrismConnector(PrismConnectorMode mode, PrismConnectorEngine engine, String tmp_path) {
 		m_mode = mode;
 		m_engine = engine;
@@ -204,7 +200,6 @@ public class PrismConnector {
 	 */
 	public static void loadProperties(String propertiesFileName){
 		try { // PRISM property parsing						
-			//m_propertiesFile = m_prism.parsePropertiesString(m_modulesFile, property);
 			m_propertiesFile = m_prism.parsePropertiesFile(m_modulesFile, new File(propertiesFileName));
 			
 		
@@ -316,15 +311,7 @@ public class PrismConnector {
 	public static String modelCheck(String strategyFileName, int propertyToCheck){
 		int numPropertiesToCheck=0;
 		int i;
-//		
-//		m_propertiesToCheck.clear();
-//		
 		String res="";
-//		
-//		if (modelFileName!=null){
-//			loadModel(modelFileName);
-//		}
-//		loadProperties(propertiesFileName);	
 		
 		// no properties to check
 		if (m_propertiesFile == null) {
@@ -391,31 +378,6 @@ public class PrismConnector {
 		}
 		
 		
-		// Export strategy if generated - Not needed anymore. Automatically done by Prism.
-//		if (m_result.getStrategy() != null) {
-//			System.out.println("*** Exporting Strategy "+strategyFileName);
-//			try {
-//				m_prism.exportStrategy(m_result.getStrategy(), Prism.StrategyExportType.ACTIONS, strategyFileName.equals("stdout") ? null : new File(strategyFileName+".act"));
-//				m_prism.exportStrategy(m_result.getStrategy(), Prism.StrategyExportType.INDUCED_MODEL, strategyFileName.equals("stdout") ? null : new File(strategyFileName+".ind"));
-//				mergeActionsInducedModelIntoAdversary(strategyFileName+".act", strategyFileName+".ind", strategyFileName+".adv");
-//			}
-//			// in case of error, report it and proceed
-//			catch (FileNotFoundException e) {
-//				System.out.println("Couldn't open file \"" + strategyFileName + "\" for output");
-//			} catch (PrismException e) {
-//				System.out.println(e.getMessage());
-//			}
-//			try {
-//				m_prism.getStrategy().buildProduct(m_prism.getBuiltModelExplicit()).exportToPrismExplicitTra(strategyFileName+".sad");
-//			} catch (Exception e1) {
-//				System.out.println(e1.getLocalizedMessage()+"--"+e1.getMessage());
-//			}
-//		} else { 
-//			if (m_debug)
-//				System.out.println("*** No Strategy generated.");
-//		}
-		
-		//m_prism.closeDown();
 		return res;
 	}	
 	

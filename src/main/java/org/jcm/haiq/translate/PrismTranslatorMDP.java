@@ -118,7 +118,6 @@ public class PrismTranslatorMDP extends PrismTranslator {
 		String res="";
 		String prefix_dollar = prefix.replaceAll("_", "\\$");
 		for (Map.Entry<String, AlloySolutionNode> e : a.getRelated(a.getNode(prefix_dollar),relation).entrySet()){
-			//System.out.println("AAA:"+String.valueOf(e.getKey())+" BBBB:"+String.valueOf(e.getValue()));
 			
 			String postfix = e.getValue().getId().replaceAll("\\$", "_");
 			String action_expanded = "_"+c.getAction().getId()+"_";
@@ -127,7 +126,6 @@ public class PrismTranslatorMDP extends PrismTranslator {
 			else
 				action_expanded += postfix+"_"+prefix;
 			
-			//System.out.println("ACTION EXPANDED:"+ action_expanded);
 			res += generateCommand(c, prefix, action_expanded, postfix, solId);
 		}
 		return res;
@@ -354,7 +352,6 @@ public class PrismTranslatorMDP extends PrismTranslator {
 			String ksol = sols.getKey();
 			for (Map.Entry<String, AlloySolutionNode> e : sol.getNodes().entrySet()){
 				String processType = e.getValue().getId().split("\\$")[0];
-				//System.out.println("PROCESS TYPE:"+processType);
 				String processInstance = e.getValue().getId().replaceAll("\\$", "_");
 				res += generateProcess (m_bmodel.getProcesses().get(processType), processInstance, sol, ksol);
 			}

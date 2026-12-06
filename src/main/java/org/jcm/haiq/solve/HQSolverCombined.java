@@ -67,18 +67,9 @@ public class HQSolverCombined extends HQSolverIterative {
 
 	
 		TextFileHandler thp = new TextFileHandler(propertiesFile);
-		//System.out.println("Prop:" + property);
-		//System.out.println("Alias:" + property_alias);
-		
 		HQProperty prop = new HQProperty(property);
 		thp.exportFile(prop.getPCTLTranslation());
 		
-		
-//		if (bModel.getType()==HQModel.ModelType.DTMC && 
-//			(prop.isMaximizationQuantifier(prop.getQtype()) || prop.isMinimizationQuantifier(prop.getQtype()) ) ){
-//				System.out.println("\n[Incompatible Property-Model]: Only P and Q-based quantifiers allowed for DTMC models (no Pmax/Pmin, Rmax/Rmin-based). Exiting...");
-//				System.exit(-1);
-//		}
 		
 		switch(prop.getQtype()){
 		case MAX_P: case MAX_P_MIN: case MAX_P_MAX:
@@ -124,7 +115,6 @@ public class HQSolverCombined extends HQSolverIterative {
 			break;			
 		}		
 		
-//		m_pc.setModelCheckUnderStrategy(false);		
 		ProgressBar b = new ProgressBar(m_solutions.entrySet().size(), 0.5);
 		int modelIndex = 0;
 		for (Map.Entry<String, String> e: m_solutions.entrySet()){
@@ -135,18 +125,14 @@ public class HQSolverCombined extends HQSolverIterative {
 			modelIndex++;
 			m_pc.setConstants(constStr);
 			m_pc.setGenerateStrategy(true, myPolicy);
-			//m_pc.setModelCheckUnderStrategy(false);
 			if (!m_sim_enabled){
 				res = m_pc.modelCheckFromStrings(e.getValue(), prop.getPCTLTranslation(), myPolicy, propertyIndex);
-				//res = m_pc.modelCheckFromFileS(myModel, propertiesFile, myPolicy, propertyIndex);
 				PrismPolicyReader pr = new PrismPolicyReader(myPolicy);
 				pr.readPolicy();
 				m_policies.put(e.getKey(), pr.getPlan());
 				m_scoreboard.addSolutionforProperty(e.getKey(), property_alias, res);
 				if (m_debug)
 					System.out.println("Strategy for "+e.getKey()+": "+m_policies.get(e.getKey()).toString());
-			} else {
-				// Simulation-based statistical model checking * NOT IMPLEMENTED YET *
 			}
 			
 			b.tick();

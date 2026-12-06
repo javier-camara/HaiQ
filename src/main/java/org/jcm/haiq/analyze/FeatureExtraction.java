@@ -61,17 +61,12 @@ public class FeatureExtraction {
 	public HashMap<String, Double> extractNodeDistanceFeatureFromSolution (String solStr){
 		HashMap<String, Double> res = new HashMap<String, Double>();
 		DirectedSparseGraph<String, String> g = graphFromAlloySolution (solStr);
-//		Double diameter = DistanceStatistics.diameter(g);
-//		System.out.println ("Diameter:" + diameter);
-//		DistanceStatistics.averageDistances(g);
 		BetweennessCentrality<String, String> ranker = new BetweennessCentrality<String, String>(g);
 		ranker.setRemoveRankScoresOnFinalize(false);
 		ranker.evaluate();		
-//		System.out.println(ranker.getRankings().toString());	
 		AlloySolution sol = new AlloySolution();
 		sol.loadFromString(solStr);
 		for (AlloySolutionNode node : sol.getNodes().values()) {
-//	    	System.out.println("Nodeid: " + node.getId() + " -  Rank: " + ranker.getVertexRankScore(node.getId()));
 	    	res.put(betweennessCentralityIdString+node.getId(), ranker.getVertexRankScore(node.getId()));
 		}
 		return res;
@@ -128,8 +123,6 @@ public class FeatureExtraction {
 			sol.loadFromString(e.getValue());
 		    for (AlloySolutionNode node : sol.getNodes().values()) {
 		    	ntype = cardinalityIdString + node.getId().split("\\$")[0];
-//		    	System.out.println("Nid "+node.getId());
-//		    	System.out.println(ntype);
 		    	if (!res.contains(ntype)){
 		    		res.add(ntype);
 		    	}		
@@ -181,7 +174,6 @@ public class FeatureExtraction {
 		sol.loadFromString(solStr);
 		for (AlloySolutionNode node : sol.getNodes().values()) {
 			ntype = cardinalityIdString + node.getId().split("\\$")[0];
-//			System.out.println (ntype);
 			res.put(ntype, res.get(ntype)+1.0);
 		}
 		return res;		
@@ -212,7 +204,6 @@ public class FeatureExtraction {
 		for (AlloySolutionArc arc: sol.getArcs().values()) {
 			linkparts= arc.getId().split("-");
 	    	ntype = cardinalityIdString + linkparts[0]+"-"+linkparts[1].split("\\$")[0]+"-"+linkparts[2].split("\\$")[0];
-//			System.out.println (ntype);
 	    	res.put(ntype, res.get(ntype)+1.0);
 		}		
 		return res;

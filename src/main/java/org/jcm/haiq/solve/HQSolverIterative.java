@@ -226,9 +226,6 @@ public class HQSolverIterative implements HQSolver {
 
 	
 		TextFileHandler thp = new TextFileHandler(propertiesFile);
-		//System.out.println("Prop:" + property);
-		//System.out.println("Alias:" + property_alias);
-		
 		HQProperty prop = new HQProperty(property);
 		thp.exportFile(prop.getPCTLTranslation());
 		
@@ -283,7 +280,6 @@ public class HQSolverIterative implements HQSolver {
 			break;			
 		}		
 		
-//		m_pc.setModelCheckUnderStrategy(false);		
 		ProgressBar b = new ProgressBar(m_solutions.entrySet().size(), 0.5);
 		int modelIndex = 0;
 		for (Map.Entry<String, String> e: m_solutions.entrySet()){
@@ -295,11 +291,8 @@ public class HQSolverIterative implements HQSolver {
 			m_pc.setConstants(constStr);
 			if (m_export_policies)
 				m_pc.setGenerateStrategy(true, myPolicy);
-				//m_pc.setModelCheckUnderStrategy(false);
 			if (!m_sim_enabled){
 				res = m_pc.modelCheckFromStrings(e.getValue(), prop.getPCTLTranslation(), myPolicy, propertyIndex);
-				//res = m_pc.modelCheckFromFileS(myModel, propertiesFile, myPolicy, propertyIndex);
-				//PrismPolicyReader pr = new PrismPolicyReader(myPolicy);
 				newPolicyReader pr = new newPolicyReader(myPolicy);
 				
 				if (m_export_policies) {
@@ -309,8 +302,6 @@ public class HQSolverIterative implements HQSolver {
 				m_scoreboard.addSolutionforProperty(e.getKey(), property_alias, res, constStr);
 				if (m_debug)
 					System.out.println("Strategy for "+e.getKey()+": "+m_policies.get(e.getKey()).toString());
-			} else {
-				// Simulation-based statistical model checking * NOT IMPLEMENTED YET *
 			}
 			
 			b.tick();
