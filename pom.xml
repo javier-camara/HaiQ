@@ -6,7 +6,7 @@
 
   <groupId>org.jcm</groupId>
   <artifactId>haiq</artifactId>
-  <version>0.3.0</version>
+  <version>0.3.1</version>
   <name>HaiQ</name>
   <description>Relational probabilistic model analyzer</description>
   <url>https://github.com/javier-camara/HaiQ</url>
