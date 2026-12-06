@@ -16,28 +16,10 @@ You can read more about these languages and see some examples in the [HaiQ paper
 
 # Getting Started
 
-## Prerequisites
-
-- JDK 17 or later.
-- A local PRISM 4.11 distribution matching the operating system and CPU
-  architecture. PRISM is not bundled because its native runtime is
-  platform-specific.
-
-Alloy 4.2 is included as a dependency JAR and is installed into the local
-Maven repository by the provided bootstrap script.
-
 ## Installation
 
-Download the source archive from the [latest release](https://github.com/javier-camara/HaiQ/releases)
-and follow the platform-specific instructions in
-[docs/PLATFORM_SUPPORT.md](docs/PLATFORM_SUPPORT.md). Windows users should
-start with [docs/WINDOWS.md](docs/WINDOWS.md), and macOS users with
-[docs/MACOS.md](docs/MACOS.md).
-
-HaiQ is distributed as source code. PRISM 4.11 must be installed separately
-because its native runtime is platform-specific. The maintained launchers are
-`scripts/haiq.sh` for POSIX systems and
-`scripts/haiq.ps1` or `scripts/haiq.cmd` for Windows.
+For prerequisites, installation, platform-specific setup, and launchers, see
+[docs/SETUP.md](docs/SETUP.md).
 
 ## Running the examples
 
@@ -63,88 +45,15 @@ This analyzes the first M-PCTL property defined in the client-server model.
 The bracketed arguments are quoted so that the command works in zsh as well
 as other POSIX shells.
 
-## Reproducible source build
-
-Compile the Java sources against PRISM 4.11 with:
-
-```bash
-export PRISM_HOME=/path/to/prism-4.11
-scripts/build.sh
-```
-
-To compile and run the client-server regression test with an official PRISM
-distribution:
-
-```bash
-PRISM_HOME=/path/to/prism-4.11-mac64-arm scripts/smoke-test.sh
-```
-
-The smoke test checks that two configurations are generated and that the
-`rangeP` result is `[0.6,0.6]`. PRISM 4.11 runs model checking successfully,
-but its legacy strategy-export interface is disabled by HaiQ for compatibility.
-
-Maven is also supported for dependency-managed compilation. Because Alloy 4.2
-is distributed as a standalone JAR and is not published to Maven Central,
-bootstrap it into the local Maven repository first:
-
-```bash
-scripts/bootstrap-maven.sh
-mvn -Dprism.home=/path/to/prism-distribution -DskipTests compile
-```
-
-PRISM remains external because its Java API is shipped together with
-platform-specific native files.
-
-See [docs/PLATFORM_SUPPORT.md](docs/PLATFORM_SUPPORT.md) for the supported
-operating-system and CPU combinations and the current CI coverage.
-
-On macOS, the complete local setup can be checked with:
-
-```bash
-export PRISM_HOME=/path/to/prism-4.11-mac64-arm
-scripts/setup-macos.sh
-```
-
-Use the `mac64-x86` PRISM distribution on Intel Macs. The setup script does
-not download PRISM; install the matching official distribution first.
-
-The Maven integration test is opt-in because it requires PRISM’s native
-runtime. Pass the PRISM location explicitly to Maven:
-
-```bash
-mvn -Dprism.home="$PRISM_HOME" test
-```
-
-After compiling, use the maintained launchers from the repository root:
-
-```bash
-scripts/haiq.sh '-model[examples/clientserver/clientserver.haiq]' '-properties[0]'
-```
-
-On Windows, use `scripts\haiq.cmd` or `scripts\haiq.ps1`. Set `PRISM_HOME`
-to the PRISM 4.11 installation directory.
-
-For a clean Windows installation, see [docs/WINDOWS.md](docs/WINDOWS.md).
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, testing, and
-pull-request guidance. Bug reports and feature requests can be opened through
-the GitHub issue templates.
+For source-build commands and regression testing, see
+[docs/BUILD.md](docs/BUILD.md).
 
 ## License
 
-HaiQ's original code is licensed under the [Apache License, Version 2.0](LICENSE).
-The repository also contains third-party libraries. Historical distribution
-artifacts are preserved in the `legacy-v0.2a` tag and `legacy-archive` branch;
-all remain subject to their own licenses. See
-[`docs/DEPENDENCIES.md`](docs/DEPENDENCIES.md) and
-[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
-
-The current supported runtime is PRISM 4.11. Older bundled PRISM versions are
-retained only in the historical archive and are not supported by the modern
-build.
-
+HaiQ is licensed under the [Apache License, Version 2.0](LICENSE).
+The repository also contains third-party libraries, which remain subject to
+their own licenses. See
+[`docs/DEPENDENCIES.md`](docs/DEPENDENCIES.md).
 
 # Author
 
