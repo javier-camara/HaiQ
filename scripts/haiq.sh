@@ -26,7 +26,7 @@ if [[ ! -d "$classes_dir" ]]; then
 fi
 
 classpath="$classes_dir:$prism_jar"
-for jar_file in "$prism_lib"/*.jar "$repo_root/haiq-analyzer/lib"/*.jar; do
+for jar_file in "$prism_lib"/*.jar "$repo_root/lib"/*.jar; do
   [[ -f "$jar_file" && "$jar_file" != "$prism_jar" ]] || continue
   classpath="$classpath:$jar_file"
 done

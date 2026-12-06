@@ -22,7 +22,7 @@ mkdir -p "$build_dir"
 
 # Compile against the official PRISM distribution selected by PRISM_HOME.
 classpath="$prism_jar"
-dependency_dirs=("$prism_home/lib" "$repo_root/haiq-analyzer/lib")
+dependency_dirs=("$prism_home/lib" "$repo_root/lib")
 for dependency_dir in "${dependency_dirs[@]}"; do
   [ -d "$dependency_dir" ] || continue
   while IFS= read -r -d '' jar_file; do

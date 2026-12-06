@@ -37,7 +37,7 @@ Set-Location $repoRoot
 $bootstrapArgs = @(
     "--batch-mode", "--non-recursive",
     "org.apache.maven.plugins:maven-install-plugin:3.1.4:install-file",
-    "-Dfile=haiq-analyzer\lib\alloy4.2.jar",
+    "-Dfile=lib\alloy4.2.jar",
     "-DgroupId=org.alloytools",
     "-DartifactId=alloy4",
     "-Dversion=4.2",

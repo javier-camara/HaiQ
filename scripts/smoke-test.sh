@@ -18,7 +18,7 @@ while IFS= read -r -d '' jar_file; do
     */prism.jar) ;;
     *) classpath="$classpath:$jar_file" ;;
   esac
-done < <(find "$prism_home/lib" "$repo_root/haiq-analyzer/lib" -maxdepth 1 -type f -name '*.jar' -print0)
+done < <(find "$prism_home/lib" "$repo_root/lib" -maxdepth 1 -type f -name '*.jar' -print0)
 
 tmp_path=$(mktemp -d "${TMPDIR:-/tmp}/haiq-smoke.XXXXXX")
 trap 'rm -rf "$tmp_path"' EXIT

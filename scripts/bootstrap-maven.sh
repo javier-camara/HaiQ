@@ -2,7 +2,7 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-ALLOY_JAR="$REPO_ROOT/haiq-analyzer/lib/alloy4.2.jar"
+ALLOY_JAR="$REPO_ROOT/lib/alloy4.2.jar"
 PRISM_HOME="${PRISM_HOME:-}"
 
 if [[ ! -f "$ALLOY_JAR" ]]; then

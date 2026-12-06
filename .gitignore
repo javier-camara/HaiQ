@@ -1,6 +1,2 @@
 /build/
 /target/
-
-# Generated HaiQ analysis output
-/haiq-analyzer/dist-bin/lib/tmp/*
-!/haiq-analyzer/dist-bin/lib/tmp/.gitkeep

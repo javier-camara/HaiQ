@@ -8,7 +8,7 @@ distribution. They should not be treated as one interchangeable classpath.
 
 The source build uses:
 
-- Alloy 4.2 (`haiq-analyzer/lib/alloy4.2.jar`) for relational synthesis.
+- Alloy 4.2 (`lib/alloy4.2.jar`) for relational synthesis.
 - JUNG 2.0.1 and its graph dependencies for feature extraction. Maven resolves
   these from Maven Central when using `pom.xml`.
 - JSON Simple 1.1.1 for configuration and policy serialization. Maven resolves

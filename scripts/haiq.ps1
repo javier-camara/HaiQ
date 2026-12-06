@@ -31,7 +31,7 @@ $classpath = [System.Collections.Generic.List[string]]::new()
 $classpath.Add($classes)
 $classpath.Add($prismJar)
 
-foreach ($directory in @($prismLib, (Join-Path $repoRoot "haiq-analyzer\lib"))) {
+foreach ($directory in @($prismLib, (Join-Path $repoRoot "lib"))) {
     if (Test-Path -LiteralPath $directory -PathType Container) {
         Get-ChildItem -LiteralPath $directory -Filter "*.jar" -File |
             Where-Object { $_.FullName -ne $prismJar } |
